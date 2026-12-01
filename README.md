@@ -1,11 +1,4 @@
 # Distributed Climate Model
 
-### Communication
-*Xander*
-### Data
-*Etienne*
-### Computation
-*Linus*
-
-### Privacy
-***Together***
+### Job Distribution
+**Communication:** Xander,\quad **Data:** \quad Etienne,\quad **Computation:** Linus **Privacy:** \quad Together

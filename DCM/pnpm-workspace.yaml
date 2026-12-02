@@ -5,3 +5,7 @@ shamefullyHoist: true
 # build scripts by default (`strictDepBuilds: true`), so allowlist it up-front.
 allowBuilds:
   playwright-chromium: true
+
+# Override pptxgenjs's vulnerable image-size range with a patched release.
+overrides:
+  image-size: 2.0.4

@@ -1,21 +1,24 @@
 ---
 theme: default
-title: Climate, distributed
-subtitle: A small model, a big network, one shared planet
+title: Distributed climate modelling
+subtitle: Climateprediction.net and volunteer computing
 author: Xander · Etienne · Linus · University of Basel
 layout: default
 class: dcm-cover
 colorSchema: light
 highlighter: shiki
-transition: slide-left
+transition: fade
 mdc: true
 ---
 
 <div class="cover-copy">
-  <div class="eyebrow"><span class="eyebrow-dot"></span> FOUNDATIONS OF DISTRIBUTED SYSTEMS <span class="eyebrow-rule"></span> HS 2026</div>
-  <h1>Climate,<br><em>distributed.</em></h1>
-  <p class="cover-subtitle">A small model, a big network,<br>one shared planet.</p>
-  <div class="cover-byline"><span>UNIVERSITY OF BASEL</span><span>MINI SEMINAR</span></div>
+  <div class="eyebrow">Foundations of Distributed Systems</div>
+  <h1>Distributed<br>climate modelling</h1>
+  <p class="cover-subtitle">Climateprediction.net and volunteer computing</p>
+  <div class="cover-byline">
+    <span>Xander, Etienne and Linus</span>
+    <span>University of Basel · Autumn 2026</span>
+  </div>
 </div>
 
 <div class="cover-illustration" aria-hidden="true">
@@ -27,7 +30,6 @@ mdc: true
         <stop offset="1" stop-color="#234c48"/>
       </radialGradient>
       <clipPath id="earthClip"><circle cx="260" cy="260" r="143"/></clipPath>
-      <filter id="glow"><feGaussianBlur stdDeviation="10" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <circle class="planet-halo" cx="260" cy="260" r="177"/>
     <g class="orbit orbit-one"><ellipse cx="260" cy="260" rx="222" ry="93"/></g>
@@ -44,18 +46,14 @@ mdc: true
       </g>
       <circle cx="260" cy="260" r="143" fill="none" stroke="#d1edb1" stroke-opacity=".7"/>
     </g>
-    <g class="network-nodes" filter="url(#glow)">
+    <g class="network-nodes">
       <circle class="node node-a" cx="88" cy="218" r="7"/><circle class="node node-b" cx="418" cy="178" r="7"/>
       <circle class="node node-c" cx="361" cy="397" r="7"/><circle class="node node-d" cx="170" cy="415" r="6"/>
       <path d="M95 218l76 21M418 185l-55 34M356 391l-47-44M174 409l43-39"/>
     </g>
-    <g class="art-labels"><text x="38" y="194">OBSERVE</text><text x="421" y="157">MODEL</text><text x="369" y="426">SHARE</text></g>
-    <circle class="orbit-marker" cx="260" cy="167" r="5"/>
   </svg>
-  <div class="art-caption"><span></span> EARTH SYSTEM · MANY COMPUTERS</div>
 </div>
 
-<div class="cover-footer"><span>COMMUNICATION</span><i>·</i><span>DATA</span><i>·</i><span>COMPUTATION</span><i>·</i><span>PRIVACY</span></div>
 
 <!--
 Opening · ~20 sec. Ask: if one model cannot run on one computer, how do we divide it—and still trust the result?
@@ -65,9 +63,9 @@ Opening · ~20 sec. Ask: if one model cannot run on one computer, how do we divi
 class: dcm-light
 ---
 
-<div class="section-head"><span>01 / START SMALL</span><span>THE MODEL</span></div>
+<div class="section-head">Weather modelling</div>
 
-# A weather model is a grid<br>that moves through time.
+# How a weather model works
 
 <div class="model-layout">
   <div class="model-copy">
@@ -99,9 +97,9 @@ class: dcm-light
 class: dcm-light
 ---
 
-<div class="section-head"><span>01 / START SMALL</span><span>WEATHER → CLIMATE</span></div>
+<div class="section-head">Weather and climate</div>
 
-# Weather is a moment.<br><em>Climate is a pattern.</em>
+# Forecasts and climate projections
 
 <div class="time-compare">
   <div class="time-panel weather-panel">
@@ -125,7 +123,7 @@ class: dcm-light
   </div>
 </div>
 
-<div class="takeaway light-takeaway"><b>SHIFT THE QUESTION</b><span>from “What will Tuesday be like?” to “How might the climate respond?”</span></div>
+<div class="takeaway light-takeaway"><span>Forecasts start from today’s weather. Climate projections explore long-term changes under different scenarios.</span></div>
 <div class="source">Research paper §2 · ECMWF, <a href="https://www.ecmwf.int/en/research/modelling-and-prediction" target="_blank">Modelling and Prediction</a></div>
 
 <!--
@@ -136,24 +134,23 @@ class: dcm-light
 class: dcm-dark
 ---
 
-<div class="section-head"><span>02 / ADD COMPLEXITY</span><span>THE SCALE-UP</span></div>
+<div class="section-head">Scaling the model</div>
 
-# More detail means more work.<br><em>More questions mean more runs.</em>
+# Finer grids and more simulations
 
 <div class="growth-scene">
   <div class="resolution-step" v-click>
-    <div class="resolution-label"><span>01</span> FINER GRID</div>
+    <div class="resolution-label">Finer grid</div>
     <div class="resolution-grids"><div class="mini-grid grid-coarse"><i v-for="n in 16" :key="n"></i></div><div class="growth-arrow">→</div><div class="mini-grid grid-fine"><i v-for="n in 64" :key="n"></i></div></div>
     <div class="resolution-copy"><b>10× finer spacing</b><span>≈ 100× as many horizontal cells</span><small>in this simplified area comparison</small></div>
   </div>
   <div class="run-step" v-click>
-    <div class="resolution-label"><span>02</span> MORE SCENARIOS &amp; ENSEMBLE MEMBERS</div>
+    <div class="resolution-label">More ensemble members</div>
     <div class="run-constellation"><i>run 01</i><i>run 02</i><i>run 03</i><i>run 04</i><i>run 05</i><i>run 06</i><i>run 07</i><i>run 08</i><i class="run-more">…</i></div>
     <div class="resolution-copy"><b>Many separate simulations</b><span>Each run explores a different experiment.</span></div>
   </div>
 </div>
 
-<div class="growth-note"><span>THE NEXT QUESTION</span><b>What can be split—and where must machines still talk?</b></div>
 <div class="source">Cell-count relationship is geometric; no model-specific runtime or cost estimate shown</div>
 
 <!--
@@ -164,29 +161,25 @@ class: dcm-dark
 class: dcm-light
 ---
 
-<div class="section-head"><span>03 / THE SYSTEMS LENS</span><span>FOUR FDS TOPICS</span></div>
+<div class="section-head">Distributed systems</div>
 
-# A larger model puts pressure<br>on three things.
+# Three challenges at scale
 
 <div class="pressure-map">
   <div class="pressure-card" v-click>
     <div class="pressure-icon compute-icon"><span></span><span></span><span></span><span></span></div>
-    <div class="pressure-index">01</div><h2>Computation</h2><p>Can the work be divided and still finish in time?</p>
-    <div class="pressure-tag">PROCESSING</div>
+    <h2>Computation</h2><p>Can the work be divided and still finish in time?</p>
   </div>
   <div class="pressure-card" v-click>
     <div class="pressure-icon comm-icon"><i></i><i></i><i></i><i></i><b>↔</b></div>
-    <div class="pressure-index">02</div><h2>Communication</h2><p>How do neighboring pieces exchange what they need?</p>
-    <div class="pressure-tag">COORDINATION</div>
+    <h2>Communication</h2><p>How do neighboring pieces exchange what they need?</p>
   </div>
   <div class="pressure-card" v-click>
     <div class="pressure-icon data-icon"><i></i><i></i><i></i><b>↗</b></div>
-    <div class="pressure-index">03</div><h2>Data</h2><p>Can results be stored, restarted, and understood later?</p>
-    <div class="pressure-tag">STATE &amp; OUTPUT</div>
+    <h2>Data</h2><p>Can results be stored, restarted, and understood later?</p>
   </div>
 </div>
 
-<div class="privacy-ribbon"><span>AND WHEN COMPUTING MOVES INTO HOMES?</span><b>Privacy joins the picture.</b></div>
 <div class="source">FDS course framing · research paper §§3–7 and 10</div>
 
 <!--
@@ -197,9 +190,9 @@ class: dcm-light
 class: dcm-light
 ---
 
-<div class="section-head"><span>04 / COMPUTATION</span><span>ONE SIMULATION</span></div>
+<div class="section-head">Computation</div>
 
-# Divide the grid into patches.<br><em>Give each processor a piece.</em>
+# Splitting a model across processors
 
 <div class="partition-layout">
   <div class="partition-figure">
@@ -229,9 +222,9 @@ class: dcm-light
 class: dcm-dark
 ---
 
-<div class="section-head"><span>05 / COMMUNICATION</span><span>EACH TIME STEP</span></div>
+<div class="section-head">Communication</div>
 
-# The edge of your patch<br>belongs to someone else.
+# Exchanging values at grid boundaries
 
 <div class="halo-layout">
   <div class="halo-sequence">
@@ -253,7 +246,7 @@ class: dcm-dark
   </div>
 </div>
 
-<div class="halo-takeaway"><span>SCALING TRADE-OFF</span><b>More processors → smaller patches → more boundary communication.</b></div>
+<div class="halo-takeaway"><b>Smaller patches have more boundary cells relative to their interior.</b></div>
 <div class="source">Conceptual halo exchange · MPI + domain decomposition · research paper §§3–5</div>
 
 <!--
@@ -264,9 +257,9 @@ class: dcm-dark
 class: dcm-light
 ---
 
-<div class="section-head"><span>06 / DATA</span><span>KEEP THE RESULT USEFUL</span></div>
+<div class="section-head">Data</div>
 
-# Data has two jobs:<br><em>help the run recover, help science travel.</em>
+# Checkpoints and research outputs
 
 <div class="data-routes">
   <div class="data-route restart-route">
@@ -276,7 +269,7 @@ class: dcm-light
     <p>Save compatible model state so a failed run can resume from a known point.</p>
     <div class="route-caption"><span class="route-dot"></span> restart image ≠ transaction log</div>
   </div>
-  <div class="route-divider"><span>AND</span></div>
+
   <div class="data-route publish-route">
     <div class="route-overline">AFTER THE RUN <span>B / REUSE</span></div>
     <div class="route-title">Make results interpretable.</div>
@@ -295,27 +288,25 @@ class: dcm-light
 class: dcm-dark
 ---
 
-<div class="section-head"><span>07 / THE DISTRIBUTION CHOICE</span><span>WHERE CPDN FITS</span></div>
+<div class="section-head">Parallel computing</div>
 
-# One climate question.<br><em>Many independent runs.</em>
+# Splitting one run or distributing many
 
 <div class="scale-choice">
   <div class="scale-option tightly-coupled">
-    <div class="option-label"><span>A</span> ONE RUN, MANY PROCESSORS</div>
+    <div class="option-label">One run, many processors</div>
     <div class="chip-orchestra"><div class="chip chip-main">MODEL<br>GRID</div><div class="chip ch1">rank 0</div><div class="chip ch2">rank 1</div><div class="chip ch3">rank 2</div><div class="chip ch4">rank 3</div><i class="wire w1"></i><i class="wire w2"></i><i class="wire w3"></i><i class="wire w4"></i></div>
     <h2>Tightly coupled</h2><p>Split a single simulation. Ranks exchange values every time step.</p>
-    <div class="option-foot">HPC · FAST NETWORK · FREQUENT COORDINATION</div>
   </div>
-  <div class="choice-divider"><span>OR</span><i></i><span>OR</span></div>
+
   <div class="scale-option ensemble-option">
-    <div class="option-label"><span>B</span> MANY RUNS, MANY COMPUTERS</div>
+    <div class="option-label">Many runs, many computers</div>
     <div class="ensemble-orbit"><div class="ensemble-sun">ONE<br>QUESTION</div><i>run 01</i><i>run 02</i><i>run 03</i><i>run 04</i><i>run 05</i><i>run 06</i></div>
     <h2>Loosely coupled</h2><p>Give independent model runs to separate computers and compare outcomes.</p>
-    <div class="option-foot">VOLUNTEER COMPUTING · MANY INDEPENDENT RUNS</div>
   </div>
 </div>
 
-<div class="scale-insight"><b>CPDN scales the number of simulations.</b><span>It does not automatically make each individual model run higher resolution.</span></div>
+<div class="scale-insight"><b>CPDN uses volunteer computers to run more ensemble members.</b></div>
 <div class="source">CPDN, <a href="https://climateprediction.net/volunteer-your-computer" target="_blank">Volunteer your computer</a> · BOINC, <a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">About BOINC</a></div>
 
 <!--
@@ -326,9 +317,9 @@ class: dcm-dark
 class: dcm-light
 ---
 
-<div class="section-head"><span>08 / CPDN IN PRACTICE</span><span>THE WORKFLOW</span></div>
+<div class="section-head">Climateprediction.net</div>
 
-# Spare computer time becomes<br><em>a climate experiment.</em>
+# How BOINC distributes the work
 
 <div class="boinc-flow">
   <div class="flow-station" v-click><div class="station-icon scientist-icon"><i></i><i></i><i></i></div><span class="station-number">01</span><h3>Design an experiment</h3><p>Researchers define the model, scenario, and ensemble.</p></div>
@@ -340,7 +331,7 @@ class: dcm-light
   <div class="flow-station" v-click><div class="station-icon results-icon"><i></i><i></i><i></i></div><span class="station-number">04</span><h3>Results return</h3><p>Outputs are collected to study climate questions.</p></div>
 </div>
 
-<div class="boinc-bottom"><div><span class="signal-dot"></span><b>Many volunteers</b><i>×</i><b>many separate runs</b><i>=</i><b>large ensembles</b></div><small>BOINC = Berkeley Open Infrastructure for Network Computing</small></div>
+<div class="boinc-bottom">BOINC stands for Berkeley Open Infrastructure for Network Computing.</div>
 <div class="source">Climateprediction.net, <a href="https://climateprediction.net/" target="_blank">About CPDN</a> · <a href="https://climateprediction.net/volunteer-your-computer/technical-faqs" target="_blank">Technical FAQs</a></div>
 
 <!--
@@ -351,9 +342,9 @@ class: dcm-light
 class: dcm-light
 ---
 
-<div class="section-head"><span>08 / CPDN IN PRACTICE</span><span>SAMPLE ARCHITECTURE</span></div>
+<div class="section-head">Climateprediction.net</div>
 
-# From a research question<br><em>to an ensemble of results.</em>
+# Sample architecture
 
 <div class="architecture-intro"><span class="architecture-key"><i></i> project services</span><span class="architecture-key"><i class="volunteer-key"></i> volunteer computers</span><span class="architecture-key"><i class="result-key"></i> returned results</span></div>
 
@@ -376,7 +367,7 @@ flowchart LR
   class Store,Ensemble resultNode
 ```
 
-<div class="architecture-note"><b>KEY IDEA</b><span>Workers run independent simulations. They don’t synchronize with one another at every model time step.</span><small>Conceptual CPDN architecture.</small></div>
+<div class="architecture-note"><span>Volunteers run separate simulations. The project combines their outputs for analysis.</span></div>
 <div class="source">Climateprediction.net, <a href="https://climateprediction.net/volunteer-your-computer" target="_blank">Volunteer your computer</a> · BOINC, <a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">Platform overview</a></div>
 
 <!--
@@ -387,9 +378,9 @@ flowchart LR
 class: dcm-light
 ---
 
-<div class="section-head"><span>08 / CPDN IN PRACTICE</span><span>VALUE &amp; LIMITS</span></div>
+<div class="section-head">Climateprediction.net</div>
 
-# Great for breadth.<br><em>Not a magic supercomputer.</em>
+# What volunteer computing can do
 
 <div class="tradeoff-layout">
   <div class="tradeoff-visual">
@@ -399,8 +390,7 @@ class: dcm-light
   </div>
   <div class="tradeoff-copy">
     <div class="tradeoff-good"><div class="tradeoff-mark">+</div><div><b>More experiments</b><p>Volunteer resources can support large ensembles and varied research studies.</p></div></div>
-    <div class="tradeoff-limit"><div class="tradeoff-mark">−</div><div><b>Less predictable turnaround</b><p>Runs on home computers may take days to months; unfinished runs cannot simply be handed to another volunteer.</p></div></div>
-    <div class="tradeoff-foot">Independent simulations are easier to distribute than the tightly synchronized pieces inside one simulation.</div>
+    <div class="tradeoff-limit"><div class="tradeoff-mark">−</div><div><b>Less predictable turnaround</b><p>Runs on home computers may take days to months. An unfinished run stays with its original volunteer.</p></div></div>
   </div>
 </div>
 
@@ -414,22 +404,15 @@ class: dcm-light
 class: dcm-dark
 ---
 
-<div class="section-head"><span>09 / PRIVACY</span><span>WHEN THE NETWORK REACHES HOME</span></div>
+<div class="section-head">Privacy</div>
 
-# A volunteer contributes a computer.<br><em>What else is visible?</em>
+# What CPDN records about volunteers
 
 <div class="privacy-layout">
-  <div class="privacy-orbit">
-    <div class="privacy-core"><span>YOUR</span><b>COMPUTER</b><i>+</i><span>YOUR</span><b>ACCOUNT</b></div>
-    <div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div>
-    <i class="privacy-node pnode-one"></i><i class="privacy-node pnode-two"></i><i class="privacy-node pnode-three"></i>
-    <div class="orbit-label label-host">HOST PROFILE</div><div class="orbit-label label-account">ACCOUNT</div>
-  </div>
   <div class="privacy-details">
     <div class="privacy-row"><span class="privacy-icon public-icon">↗</span><div><b>Displayed on CPDN</b><p>Your chosen account name and a summary of contributed work may be public.</p></div></div>
     <div class="privacy-row"><span class="privacy-icon host-icon">⌘</span><div><b>Used to assign work</b><p>Computer details such as processor type and memory are recorded and shown.</p></div></div>
     <div class="privacy-row"><span class="privacy-icon private-icon">✓</span><div><b>Kept off the public profile</b><p>CPDN says your email is not shown publicly or shared; network address and location are not shown.</p></div></div>
-    <div class="privacy-principle"><span>FDS DESIGN LENS</span><b>Collect what the project needs.<br>Keep the rest private.</b></div>
   </div>
 </div>
 <div class="source">CPDN, <a href="https://climateprediction.net/volunteer-your-computer/rules-and-policies" target="_blank">Rules, Policies &amp; Privacy</a></div>
@@ -442,18 +425,18 @@ class: dcm-dark
 class: dcm-light
 ---
 
-<div class="section-head"><span>10 / TAKEAWAYS</span><span>CLIMATE × SYSTEMS</span></div>
+<div class="section-head">Discussion</div>
 
-# Scale the science.<br><em>Put coordination where it belongs.</em>
+# Where should each simulation run?
 
 <div class="takeaway-grid">
-  <div><span>01</span><b>A model is a grid<br>evolving through time.</b><i>→</i></div>
-  <div><span>02</span><b>One simulation needs<br>fast neighbor exchange.</b><i>→</i></div>
-  <div><span>03</span><b>Many simulations can<br>run independently.</b><i>→</i></div>
-  <div><span>04</span><b>CPDN uses volunteers<br>to grow ensembles.</b><i>→</i></div>
+  <div><span>01</span><b>A model is a grid<br>evolving through time.</b></div>
+  <div><span>02</span><b>One simulation needs<br>fast neighbor exchange.</b></div>
+  <div><span>03</span><b>Many simulations can<br>run independently.</b></div>
+  <div><span>04</span><b>CPDN uses volunteers<br>to grow ensembles.</b></div>
 </div>
 
-<div class="closing-question"><span>DISCUSS</span><b>Which work belongs on a supercomputer—and which can wait for spare time?</b></div>
+<div class="closing-question"><b>Which workloads need a supercomputer, and which could run on volunteers’ computers?</b></div>
 <div class="source">Distributed climate modelling · Foundations of Distributed Systems · University of Basel</div>
 
 <!--
@@ -461,17 +444,15 @@ class: dcm-light
 -->
 
 ---
-class: dcm-dark sources-slide
+class: dcm-light sources-slide
 ---
 
-<div class="section-head"><span>FURTHER READING</span><span>SELECTED SOURCES</span></div>
+<div class="section-head">Further reading</div>
 
-# The model, the network,<br><em>and the evidence.</em>
+# References
 
 <div class="source-grid">
   <div><span>CLIMATE MODEL FOUNDATIONS</span><a href="https://www.dkrz.de/en/about-en/aufgaben/dkrz-and-climate-research/DKRZ_Rolle" target="_blank">DKRZ · Climate research &amp; modelling</a><a href="https://www.ecmwf.int/en/research/modelling-and-prediction" target="_blank">ECMWF · Modelling &amp; prediction</a><a href="https://www.mpi-forum.org/docs/" target="_blank">MPI Forum · Message Passing Interface</a></div>
   <div><span>CPDN &amp; VOLUNTEER COMPUTING</span><a href="https://climateprediction.net/" target="_blank">Climateprediction.net · Project overview</a><a href="https://climateprediction.net/volunteer-your-computer" target="_blank">CPDN · Volunteer your computer</a><a href="https://climateprediction.net/volunteer-your-computer/technical-faqs" target="_blank">CPDN · Technical FAQs</a><a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">BOINC · Platform overview</a></div>
   <div><span>DATA, PRIVACY &amp; DISTRIBUTED SYSTEMS</span><a href="https://climateprediction.net/volunteer-your-computer/rules-and-policies" target="_blank">CPDN · Rules, policies &amp; privacy</a><a href="https://doi.org/10.1145/214451.214456" target="_blank">Chandy &amp; Lamport · Distributed snapshots</a><a href="https://doi.org/10.1145/1465482.1465560" target="_blank">Amdahl · Parallel scaling</a></div>
 </div>
-
-<div class="sources-footer">Prepared by Xander, Etienne &amp; Linus · FDS Mini-Seminar · University of Basel · HS 2026</div>

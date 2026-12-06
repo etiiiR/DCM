@@ -1,143 +1,23 @@
-# Privacy in Distributed Climate Modelling
+# Privacy in volunteer climate computing
 
-## 1. Privacy in a Small Weather Model
+Reference notes for the Privacy section of the [CPDN mini-seminar report](../report/cpdn-data-and-privacy.tex).
 
-A conventional weather model processes environmental data such
-as temperature, atmospheric pressure, humidity and wind velocity.
+## Participant metadata and linkability
 
-These data are generally not personal or privacy-sensitive.
-When running the model locally, no external participants or
-third-party computing resources are involved.
+Climateprediction.net (CPDN) works with two types of records. Scientific records describe simulations and their outputs. Participation records describe volunteer accounts, host capabilities and contributions. CPDN's policy treats the registration email address as private to the project. A chosen account name and contribution summary may appear publicly. CPDN reports collecting hardware attributes, including processor type and memory, to match work to hosts. Its policy describes hardware information as publicly visible and withholds attributes that reveal host location, including network addresses. [CPDN Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies)
 
-However, privacy becomes relevant when scaling climate
-simulations to private computers through volunteer computing.
+The threat model depends on the observer. A public reader can associate contributions with a persistent pseudonym and may identify its owner through cross-service linkage. The operator can associate the account with its registration email. A passive network observer may infer participation from the communicating endpoints or traffic timing. Each observer has different access to auxiliary information. [FDS 6.1 Introduction to Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view) · [FDS 6.2a Requirements for Privacy Mechanisms](https://drive.google.com/file/d/1yoUZz3QsvNHUpAoDIOOiH_bwPyWfJMzz/view)
 
-## 2. Privacy in CPDN and BOINC
+## Trust boundaries and data minimisation
 
-Climateprediction.net (CPDN) introduces a trust relationship
-between researchers and volunteers.
+CPDN reports testing and signing its executables. Given a trusted verification key and control of the signing key, code signing authenticates the executable and detects modification after signing. Runtime privileges and isolation determine the application's access to local files. Volunteers can use BOINC preferences to control the resources allocated to a project. [CPDN Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies) · [BOINC Security in Volunteer Computing](https://github.com/BOINC/boinc/wiki/Security-in-volunteer-computing) · [BOINC Usage Rules](https://github.com/BOINC/boinc/wiki/Usage_rules)
 
-Volunteers execute externally provided software on their
-private computers, while researchers receive information
-about participating users and their devices.
+A data-minimising design can expose scientific provenance through run identifiers, model versions, parameters and file manifests. The scheduler and credit service can resolve host or account associations through a restricted internal mapping. This preserves the information needed to compare results and reduces the number of records that a public observer can link to a volunteer. [FDS 6.1 Introduction to Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
 
-### Personal data collection
+## Candidate privacy-preserving mechanisms
 
-According to the CPDN privacy policy, the project collects
-account and computer information.
+A public histogram of volunteer counts by region could provide **participant-level differential privacy**. Under add/remove adjacency with one contribution per participant to a fixed set of bins, the histogram has ℓ₁ sensitivity 1. A trusted curator can add independent Laplace noise with scale 1/ε to each bin. Smaller ε reduces disclosure and increases error, with larger relative effects on small counts. Repeated releases consume a cumulative privacy budget. [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
 
-| Data | Purpose | Publicly visible |
-|---|---|---|
-| Username | Account identification | Yes |
-| Email address | Account management | No |
-| CPU and memory | Task assignment | Potentially |
-| Network address | Network communication | No |
-| Computing contributions | Participation statistics | Potentially |
+A relay-based **anonymous communication** design could reduce the visibility of a volunteer host's source address to the project. An observer with access to both ends of a flow may correlate it by timing or volume. An authenticated account also allows the project to link work allocation and contribution records. [FDS 6.4 Anonymous Communication](https://drive.google.com/file/d/1CQianr7jjqB01smLYerVu0DKtjZCCHFe/view)
 
-Volunteers can choose a pseudonym instead of revealing their
-real identity. However, this provides pseudonymity rather
-than complete anonymity because the project still requires
-an email address.
-
-### Protection of volunteer computers
-
-Running external software introduces potential risks:
-
-- Unauthorized access to private files.
-- Malicious or compromised software.
-- Exposure of personal or device information.
-
-CPDN addresses software security through digitally signed
-executables, application testing and protected servers.
-
-BOINC also allows volunteers to control when and how much
-of their computing resources are used.
-
-Digital signatures protect software authenticity and
-integrity, but do not themselves guarantee privacy.
-
-## 3. Connection to FDS Chapter 6
-
-### 6.1 Privacy by Design
-
-CPDN can reduce privacy risks by separating scientific
-simulation results from personal volunteer information.
-
-Only information necessary for account management and task
-assignment should be collected.
-
-### 6.2 Differential Privacy
-
-Differential privacy could be applied when publishing
-statistics about volunteers, such as:
-
-- Number of participants per geographical region.
-- Average computing contribution per participant.
-- Distribution of hardware configurations.
-
-This would reduce the risk of identifying individual
-volunteers through statistical queries.
-
-Applying differential privacy directly to conventional
-climate simulation results is generally unnecessary,
-as these do not typically contain personal information.
-
-### 6.3 Homomorphic Encryption
-
-Homomorphic encryption could theoretically allow volunteers
-to process sensitive research data without accessing its
-original values.
-
-For conventional climate modelling, however, the benefits
-would generally not justify the computational overhead,
-because atmospheric data are not inherently personal.
-
-It could become relevant when climate models are combined
-with sensitive health, mobility or household energy data.
-
-### 6.4 Anonymous Communication
-
-Anonymous communication could prevent observers from
-linking network activity to individual volunteers.
-
-However, CPDN requires account management, task assignment
-and result attribution, which introduces a trade-off
-between anonymity and operational requirements.
-
-The use of pseudonyms is not equivalent to anonymous
-network communication.
-
-## 4. Conclusion
-
-| Privacy aspect | Small weather model | CPDN / BOINC |
-|---|---|---|
-| Personal data | Generally unnecessary | Volunteer information |
-| External software | Not required | Executed on private devices |
-| Identity protection | Generally irrelevant | Pseudonymous participation |
-| Anonymous communication | Not required | Potential improvement |
-| Differential privacy | Generally unnecessary | Potential volunteer statistics |
-| Homomorphic encryption | Generally unnecessary | Potential sensitive workloads |
-
-The main privacy challenge in CPDN does not originate from
-the climate model itself, but from distributing computation
-across privately owned computers.
-
-Privacy therefore becomes an architectural consideration
-when scaling from local modelling to volunteer computing.
-
-Differential privacy, homomorphic encryption and anonymous
-communication are potential extensions, not verified
-privacy mechanisms currently implemented by CPDN.
-
-## References
-
-1. [CPDN — Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies)
-
-2. [BOINC — Usage Rules and Privacy Policy](https://github.com/BOINC/boinc/wiki/Usage_rules)
-
-3. [BOINC — Security in Volunteer Computing](https://github.com/BOINC/boinc/wiki/Security-in-volunteer-computing)
-
-4. [BOINC — Volunteer Computing](https://github.com/BOINC/boinc/wiki/VolunteerComputing)
-
-5. Foundations of Distributed Systems, University of Basel,
-   HS26 — Chapter 6: Privacy.
+**Homomorphic encryption** could protect sensitive inputs in a related study, for instance one that uses household measurements. Volunteer hosts could evaluate supported statistics on ciphertexts and return encrypted results for the key holder. Feasibility depends on the permitted operations, numerical representation and computational overhead. [FDS 6.3 Homomorphic Encryption](https://drive.google.com/file/d/1ZtAzxncrSVtt3GZxTxL4tOEXP8T6pxtQ/view)

@@ -1,27 +1,23 @@
-# Data in distributed climate modelling
+# Distributed data management in Climateprediction.net
 
-These notes follow the three Data slides in the [Slidev deck](../DCM/slides.md). Allow 3½ minutes for the section.
+Reference notes for the three-slide [Data section](../DCM/slides.md) and the [mini-seminar report](../report/cpdn-data-and-privacy.tex). The speaker notes total 3½ minutes.
 
-## What drives model output volume? (1 minute)
+## Scaling simulation output (1 minute)
 
-A weather model starts from an estimate of the atmosphere and updates values such as temperature, pressure, humidity and wind on a grid. The model uses its current state for the calculation and saves selected snapshots for analysis. A checkpoint is a saved model state that allows a run to resume.
+The numerical time step governs the evolution of the model state. The output sampling interval governs the frequency at which fields or derived diagnostics enter the scientific dataset. Checkpoints serialise the state required to resume execution.
 
-The plot starts with a 100 × 100 grid, five values per cell, eight bytes per value and one snapshot per simulated hour. The daily output is 9.6 MB before compression. Doubling the horizontal resolution in both directions gives 38.4 MB per day. Keeping that grid and extending the run to 7 days gives about 269 MB and extending it to a year gives 14 GB. Adding 20 vertical levels raises the annual total to about 280 GB per run. A 1,000-member ensemble produces about 280 TB under the same assumptions.
+The plot assumes a dense output grid, five 64-bit field values per cell and one snapshot per simulated hour. At fixed precision, raw volume is proportional to the number of grid cells, saved snapshots and ensemble members. Doubling the horizontal resolution along both axes raises daily output from 9.6 MB to 38.4 MB. On the finer grid, 7 days yield about 269 MB and 365 days yield about 14 GB. Adding 20 vertical levels produces about 280 GB per year and scaling to 1,000 runs produces about 280 TB. These are illustrative uncompressed volumes in decimal units.
 
 ## Data locality in CPDN (1 minute 10 seconds)
 
-Climateprediction.net (CPDN) uses BOINC to send a volunteer the files for an independent simulation and collect the results. The volunteer computer processes the model output locally and uploads the selected results. In one setup documented in 2006, a run produced about 600 MB and uploaded about 12 MB after processing, roughly fifty times less data. This illustrates **data locality**. Processing output where it is generated saves bandwidth. Choosing what to keep also limits what researchers can ask later. For example, daily averages alone cannot show when an hourly peak occurred.
+A BOINC work unit specifies an independent simulation and references its inputs. The volunteer host maintains the model state and performs local post-processing. In the 2006 configuration, a simulation generated about 600 MB and the host uploaded about 12 MB after processing, a reduction by a factor of about fifty. Selecting diagnostics reduces network transfer and determines the temporal resolution of downstream analyses. Extracting the time of a peak requires finer output or a diagnostic designed to record it. [Massey et al. (2006), §§2.2–2.4](https://doi.org/10.5194/adgeo-8-49-2006) · [BOINC Data Flow](https://github.com/BOINC/boinc/wiki/DataFlow) · [CPDN Technical FAQs](https://climateprediction.net/volunteer-your-computer/technical-faqs)
 
-One later CPDN HadAM4 temperature archive contains about 8,400 files and 2 TB. [CEDA dataset catalogue](https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/)
+The documented research infrastructure held NetCDF outputs on federated data servers and indexed the model parameters and file locations centrally. A later HadAM4 temperature archive contains about 8,400 files and 2 TB of six-hourly data. [Massey et al. (2006), §3](https://doi.org/10.5194/adgeo-8-49-2006) · [CEDA dataset catalogue](https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/)
 
-Sources include the [CPDN Technical FAQs](https://climateprediction.net/volunteer-your-computer/technical-faqs), [BOINC Data Flow](https://github.com/BOINC/boinc/wiki/DataFlow) and [Massey et al. (2006), §§2.2–2.4](https://doi.org/10.5194/adgeo-8-49-2006).
+## Distributed data management in FDS (1 minute 20 seconds)
 
-## Data fundamentals in the FDS lectures (1 minute 20 seconds)
+The **client–server architecture** divides responsibilities between volunteer clients and project services. The documented central catalogue lets researchers select results by model parameters and resolve their file locations across the federated archive. [FDS slide 4.1-5](https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view)
 
-The CPDN design documented in 2006 used a central catalogue to record model parameters and file locations. Scientific output was spread across several data servers. In terms of **FDS 4.1**, volunteers used a client-server system. Project servers coordinated file transfers.
+**Transaction atomicity** motivates a publication invariant. A run should become visible as complete only after its expected files have been validated and matched to its metadata. A possible design stages files durably before exposing a validated manifest in a single catalogue update. An idempotent retry can identify the output by run and file role and verify that the content matches. [FDS slides 4.2-5 and 4.2-6](https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view)
 
-**FDS 4.2** explains why consistency matters when separate updates affect shared data. CPDN runs can finish and upload independently because each run has its own model state. When a result arrives, its files still need to be associated with the correct run and settings so researchers can compare experiments.
-
-**FDS 4.3** distinguishes partitioning from replication. The documented design spread different parts of the dataset across servers. Replication would store copies of the same data on multiple servers to improve availability. An ensemble contains runs with different settings so that researchers can study uncertainty.
-
-See [FDS slide 4.1-5 on client–server architecture](https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view), [FDS slides 4.2-5 and 4.2-6 on transactions and ACID](https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view), [FDS slide 4.3-5 on data replication](https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view) and [Massey et al. (2006), §3](https://doi.org/10.5194/adgeo-8-49-2006).
+The 2006 design **partitioned** one copy of the dataset across servers. **Data replication** could improve availability by storing additional copies of each partition. **Computational replication** repeats a work unit to validate its output. An ensemble varies the run configuration to study model sensitivity and uncertainty. [FDS slide 4.3-5](https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view) · [Massey et al. (2006), §3](https://doi.org/10.5194/adgeo-8-49-2006) · [BOINC Job Replication](https://github.com/BOINC/boinc/wiki/JobReplication)

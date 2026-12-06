@@ -1,7 +1,7 @@
 ---
 theme: default
 title: Distributed climate modelling
-subtitle: Climateprediction.net and volunteer computing
+subtitle: Weather model grids and volunteer computing at Climateprediction.net
 author: Xander · Etienne · Linus · University of Basel
 layout: default
 class: dcm-cover
@@ -12,51 +12,41 @@ mdc: true
 ---
 
 <div class="cover-copy">
-  <div class="eyebrow">Foundations of Distributed Systems</div>
-  <h1>Distributed<br>climate modelling</h1>
-  <p class="cover-subtitle">Climateprediction.net and volunteer computing</p>
+  <p class="cover-course">Foundations of Distributed Systems</p>
+  <div class="cover-title">
+    <h1>Distributed<br>climate modelling</h1>
+    <p class="cover-subtitle">Weather model grids and volunteer computing at Climateprediction.net</p>
+  </div>
   <div class="cover-byline">
     <span>Xander, Etienne and Linus</span>
     <span>University of Basel · Autumn 2026</span>
   </div>
 </div>
 
-<div class="cover-illustration" aria-hidden="true">
-  <svg viewBox="0 0 520 520" role="img">
-    <defs>
-      <radialGradient id="earthFill" cx="34%" cy="27%">
-        <stop offset="0" stop-color="#b5d89b"/>
-        <stop offset=".42" stop-color="#5c9b79"/>
-        <stop offset="1" stop-color="#234c48"/>
-      </radialGradient>
-      <clipPath id="earthClip"><circle cx="260" cy="260" r="143"/></clipPath>
-    </defs>
-    <circle class="planet-halo" cx="260" cy="260" r="177"/>
-    <g class="orbit orbit-one"><ellipse cx="260" cy="260" rx="222" ry="93"/></g>
-    <g class="orbit orbit-two"><ellipse cx="260" cy="260" rx="196" ry="119"/></g>
-    <g class="planet">
-      <circle cx="260" cy="260" r="143" fill="url(#earthFill)"/>
-      <g clip-path="url(#earthClip)" class="latlon">
-        <ellipse cx="260" cy="260" rx="140" ry="48"/>
-        <ellipse cx="260" cy="260" rx="140" ry="96"/>
-        <ellipse cx="260" cy="260" rx="56" ry="140"/>
-        <ellipse cx="260" cy="260" rx="104" ry="140"/>
-        <path d="M116 260h288M127 210h266M127 310h266"/>
-        <path class="land" d="M178 162l23-12 28 8 9 17-13 16 9 16-16 9-5 22-18-5-7-21-19-6-12-20 14-24zm111 79 19-13 22 4 9 17-8 17-15 5-4 22-17 12-16-13 2-22-10-13zM235 332l22-7 20 8 1 18-18 12-19-7-12-15z"/>
-      </g>
-      <circle cx="260" cy="260" r="143" fill="none" stroke="#d1edb1" stroke-opacity=".7"/>
-    </g>
-    <g class="network-nodes">
-      <circle class="node node-a" cx="88" cy="218" r="7"/><circle class="node node-b" cx="418" cy="178" r="7"/>
-      <circle class="node node-c" cx="361" cy="397" r="7"/><circle class="node node-d" cx="170" cy="415" r="6"/>
-      <path d="M95 218l76 21M418 185l-55 34M356 391l-47-44M174 409l43-39"/>
-    </g>
-  </svg>
-</div>
-
+<figure class="cover-illustration">
+  <img
+    src="./figures/weather-model-field.webp"
+    alt="Illustrative temperature field and wind streamlines on a rectangular numerical weather model grid"
+    width="1120"
+    height="980"
+  >
+  <figcaption>
+    <div>
+      <strong>Illustrative weather model</strong>
+      <span>Temperature and wind</span>
+    </div>
+    <div class="cover-temperature-key">
+      <span>Cool</span>
+      <span class="cover-temperature-scale" aria-hidden="true"></span>
+      <span>Warm</span>
+    </div>
+  </figcaption>
+</figure>
 
 <!--
-Opening · ~20 sec. Ask: if one model cannot run on one computer, how do we divide it—and still trust the result?
+Opening · ~20 sec.
+
+A weather model advances temperature, wind and other fields on a grid. Climateprediction.net uses volunteer computers to run many versions of that model. Our case study starts with what each grid produces and follows the data through the project.
 -->
 
 ---

@@ -63,396 +63,69 @@ Opening · ~20 sec. Ask: if one model cannot run on one computer, how do we divi
 class: dcm-light
 ---
 
-<div class="section-head">Weather modelling</div>
+# What drives model output volume?
 
-# How a weather model works
+### Output volume = cells × fields × bytes/value × snapshots × runs
 
-<div class="model-layout">
-  <div class="model-copy">
-    <p class="intro">At each time step, a model updates the conditions in every cell.</p>
-    <div class="variable-list"><span><i class="swatch temp"></i> temperature</span><span><i class="swatch wind"></i> wind</span><span><i class="swatch moisture"></i> moisture</span></div>
-    <div class="model-equation"><span>new state</span><b>=</b><span>local state</span><b>+</b><span>neighbor cells</span><b>+</b><span>sun &amp; surface</span></div>
-    <div class="model-footnote">A teaching sketch: real models use many more variables and physical processes.</div>
-  </div>
-  <div class="model-visual">
-    <div class="visual-kicker">A PATCH OF ATMOSPHERE <span>↓</span> NEXT TIME STEP</div>
-    <div class="weather-grid" aria-label="Illustration of weather grid cells">
-      <i class="heat"></i><i class="heat"></i><i class="cool"></i><i class="cool"></i>
-      <i class="cool"></i><i class="heat"></i><i class="heat"></i><i class="cool"></i>
-      <i class="heat"></i><i class="focus-cell">T<br><small>wind · moisture</small></i><i class="heat"></i><i class="cool"></i>
-      <i class="cool"></i><i class="heat"></i><i class="cool"></i><i class="cool"></i>
-    </div>
-    <div class="wind-line"><span>↗</span><span>↗</span><span>→</span><span>↘</span><span>→</span></div>
-    <div class="time-rail"><span>t</span><div><i></i></div><span>t + Δt</span></div>
-  </div>
-</div>
+![Log-scale dot plot of cumulative model configurations. Output rises from 9.6 MB on a 100 by 100 grid for one day to 38.4 MB at 200 by 200, 269 MB after seven days, 14 GB after a year, 280 GB with 20 vertical levels, and 280 TB with 1,000 runs.](./figures/data-output-scaling.png)
 
-<div class="source">Conceptual model grid · based on the climate-model overview in the research paper</div>
+*Each row changes one assumption. All cases save five eight-byte fields every simulated hour.*
 
 <!--
-~1 min. Keep the toy model intuitive: values change over time and depend on neighboring cells and external forcing. This is a bridge from the science to the computation, not a numerical recipe.
+1:00
+
+The model advances its state at each numerical time step. This example saves a snapshot every simulated hour, with five eight-byte fields per cell. The horizontal axis is logarithmic because the configurations span several orders of magnitude.
+
+Read the rows as successive changes. Doubling the grid in both directions quadruples the daily output, from about ten to thirty-eight megabytes. Extending the run from a day to a year brings the finer grid to about fourteen gigabytes. Add twenty vertical levels and the same run reaches about two hundred and eighty gigabytes. A thousand such runs would produce about two hundred and eighty terabytes before compression. That is why choosing which fields and time steps to save matters before a large experiment starts.
 -->
 
 ---
 class: dcm-light
 ---
 
-<div class="section-head">Weather and climate</div>
+# Data locality in CPDN
 
-# Forecasts and climate projections
+### Work unit → Local processing → Selected scientific output
 
-<div class="time-compare">
-  <div class="time-panel weather-panel">
-    <div class="time-panel-head"><span>WEATHER</span><span>INITIAL CONDITIONS MATTER</span></div>
-    <div class="weather-scene"><div class="sun"></div><div class="cloud cloud-one"></div><div class="cloud cloud-two"></div><div class="scene-ground"></div><div class="scene-label">one evolving forecast</div></div>
-    <div class="time-track"><span>NOW</span><i></i><span>DAYS → WEEKS</span></div>
-  </div>
-  <div class="time-panel climate-panel">
-    <div class="time-panel-head"><span>CLIMATE</span><span>SCENARIOS &amp; STATISTICS</span></div>
-    <div class="climate-chart">
-      <div class="chart-years"><span>2020</span><span>2050</span><span>2100</span></div>
-      <svg viewBox="0 0 480 180" aria-label="Illustrative climate scenario paths">
-        <path class="chart-gridline" d="M18 30H468M18 75H468M18 120H468M18 165H468"/>
-        <path class="scenario-line line-a" d="M20 127C90 118 120 120 170 100S260 91 300 74s100-13 165-45"/>
-        <path class="scenario-line line-b" d="M20 135C90 128 120 128 170 112S260 101 300 94s100-18 165-57"/>
-        <path class="scenario-line line-c" d="M20 119C90 109 120 111 170 95S260 80 300 60s100-7 165-30"/>
-      </svg>
-      <div class="chart-label">Illustrative trajectories · not a projection</div>
-    </div>
-    <div class="time-track"><span>YEARS</span><i></i><span>DECADES → CENTURIES</span></div>
-  </div>
-</div>
+- **Inputs** include initial conditions, model files and experiment parameters.
+- **Local processing** writes diagnostics for analysis and checkpoints for restart.
+- **Uploads** include progress reports and results. Early CPDN reduced roughly **600 MB to 12 MB per run**.
+- **Archive scale** for one CEDA HadAM4 temperature ensemble is **about 8,400 files (2 TB)**.
 
-<div class="takeaway light-takeaway"><span>Forecasts start from today’s weather. Climate projections explore long-term changes under different scenarios.</span></div>
-<div class="source">Research paper §2 · ECMWF, <a href="https://www.ecmwf.int/en/research/modelling-and-prediction" target="_blank">Modelling and Prediction</a></div>
+[Massey et al. (2006), §§2.2–2.4](https://doi.org/10.5194/adgeo-8-49-2006) · [CPDN Technical FAQs](https://climateprediction.net/volunteer-your-computer/technical-faqs) · [CEDA HadAM4 archive](https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/)
 
 <!--
-~1 min. Weather and climate models share methods, but answer different questions. Climate projections explore outcomes under scenarios; they are not day-specific forecasts decades ahead.
--->
+1:10
 
----
-class: dcm-dark
----
+A BOINC work unit specifies the inputs for an independent CPDN simulation. The volunteer's machine holds the evolving state and can save checkpoints to resume a run. Small progress reports let the project track the task while its scientific outputs are being generated.
 
-<div class="section-head">Scaling the model</div>
+In the early configuration documented by Massey and colleagues, local post-processing reduced six hundred megabytes of output to twelve megabytes to upload, a factor of fifty. That is data locality. What the experiment chooses to retain shapes later analysis. A daily mean supports a question about average conditions. To recover the hour of a peak, we would need more frequent output or a separate diagnostic.
 
-# Finer grids and more simulations
-
-<div class="growth-scene">
-  <div class="resolution-step" v-click>
-    <div class="resolution-label">Finer grid</div>
-    <div class="resolution-grids"><div class="mini-grid grid-coarse"><i v-for="n in 16" :key="n"></i></div><div class="growth-arrow">→</div><div class="mini-grid grid-fine"><i v-for="n in 64" :key="n"></i></div></div>
-    <div class="resolution-copy"><b>10× finer spacing</b><span>≈ 100× as many horizontal cells</span><small>in this simplified area comparison</small></div>
-  </div>
-  <div class="run-step" v-click>
-    <div class="resolution-label">More ensemble members</div>
-    <div class="run-constellation"><i>run 01</i><i>run 02</i><i>run 03</i><i>run 04</i><i>run 05</i><i>run 06</i><i>run 07</i><i>run 08</i><i class="run-more">…</i></div>
-    <div class="resolution-copy"><b>Many separate simulations</b><span>Each run explores a different experiment.</span></div>
-  </div>
-</div>
-
-<div class="source">Cell-count relationship is geometric; no model-specific runtime or cost estimate shown</div>
-
-<!--
-~1 min. Distinguish the two ways demand grows: finer resolution makes an individual simulation more demanding; ensembles increase the number of simulations. This distinction leads directly to CPDN.
+The archive can still be substantial. One later HadAM4 temperature ensemble listed by CEDA spans about eight thousand four hundred files and two terabytes. At that scale, the catalogue tells researchers which files to retrieve.
 -->
 
 ---
 class: dcm-light
 ---
 
-<div class="section-head">Distributed systems</div>
+# Data fundamentals in the FDS lectures
 
-# Three challenges at scale
+| FDS topic | Lecture slide | Application to CPDN |
+| --- | --- | --- |
+| **Self-organization** | [4.1-5](https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view) | A central catalogue locates files on separate data servers. |
+| **Transactions** | [4.2-5, 4.2-6](https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view) | Publish a result as complete once its files and run metadata agree. |
+| **Replication** | [4.3-5](https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view) | Early CPDN partitioned one dataset across servers. Replication would add copies. |
 
-<div class="pressure-map">
-  <div class="pressure-card" v-click>
-    <div class="pressure-icon compute-icon"><span></span><span></span><span></span><span></span></div>
-    <h2>Computation</h2><p>Can the work be divided and still finish in time?</p>
-  </div>
-  <div class="pressure-card" v-click>
-    <div class="pressure-icon comm-icon"><i></i><i></i><i></i><i></i><b>↔</b></div>
-    <h2>Communication</h2><p>How do neighboring pieces exchange what they need?</p>
-  </div>
-  <div class="pressure-card" v-click>
-    <div class="pressure-icon data-icon"><i></i><i></i><i></i><b>↗</b></div>
-    <h2>Data</h2><p>Can results be stored, restarted, and understood later?</p>
-  </div>
-</div>
+**Run metadata** links each output to its experiment, model version and parameter settings.
 
-<div class="source">FDS course framing · research paper §§3–7 and 10</div>
+[Massey et al. (2006), §3](https://doi.org/10.5194/adgeo-8-49-2006)
 
 <!--
-~45 sec. Introduce the three engineering pressures that affect the model itself. Keep privacy for after CPDN, where privately owned computers make it concrete.
+1:20
+
+Chapter four gives us three ways to analyse this design. The client–server slide in Self-Organization explains the division of roles. In the documented CPDN architecture, a central catalogue records run parameters and where files are stored. Researchers can select the right runs through that catalogue and retrieve the outputs from the relevant servers.
+
+Transactions give us a way to think about publishing a complete result. Imagine that a run should produce four files, but only three have arrived. A catalogue entry can track the run as incomplete until the remaining file arrives and the files match the run metadata. This is a consistency requirement for the publication step.
+
+For replication, the early CPDN design spread one copy of the dataset across servers. That is partitioning. A second copy would improve availability if a server failed. The different parameter settings in an ensemble serve a separate scientific purpose. Their outputs let researchers examine how the model responds to those choices.
 -->
-
----
-class: dcm-light
----
-
-<div class="section-head">Computation</div>
-
-# Splitting a model across processors
-
-<div class="partition-layout">
-  <div class="partition-figure">
-    <div class="partition-caption"><span>ONE MODEL GRID</span><span>→</span><span>FOUR WORKERS</span></div>
-    <div class="partition-grid">
-      <div class="patch patch-one"><span>rank 0</span><i></i><i></i><i></i><i></i></div>
-      <div class="patch patch-two"><span>rank 1</span><i></i><i></i><i></i><i></i></div>
-      <div class="patch patch-three"><span>rank 2</span><i></i><i></i><i></i><i></i></div>
-      <div class="patch patch-four"><span>rank 3</span><i></i><i></i><i></i><i></i></div>
-      <svg class="partition-arrows" viewBox="0 0 500 300" aria-hidden="true"><defs><marker id="arrowMint" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#27745f" stroke-width="1.5"/></marker></defs><path d="M250 35V265M90 150H410" marker-end="url(#arrowMint)"/><path d="M410 150H90M250 265V35" marker-end="url(#arrowMint)"/></svg>
-    </div>
-    <div class="patch-key"><span><i class="key-cell"></i> local cells</span><span><i class="key-line"></i> neighboring patch</span></div>
-  </div>
-  <div class="partition-copy">
-    <div class="big-number">01 <span>SIMULATION</span></div>
-    <p>Work happens in parallel within a tightly coordinated job.</p>
-    <div class="partition-facts"><span><b>MPI ranks</b> own grid patches</span><span><b>Threads / GPUs</b> can add parallel work inside a node</span><span><b>More ranks</b> usually means smaller patches</span></div>
-  </div>
-</div>
-<div class="source">Domain decomposition and message passing · MPI Forum, <a href="https://www.mpi-forum.org/docs/" target="_blank">MPI documentation</a></div>
-
-<!--
-~1 min. One model is partitioned across ranks in a managed HPC job. The arrows show necessary neighbor communication; this arrangement is not the same as independent volunteer computers.
--->
-
----
-class: dcm-dark
----
-
-<div class="section-head">Communication</div>
-
-# Exchanging values at grid boundaries
-
-<div class="halo-layout">
-  <div class="halo-sequence">
-    <div class="halo-step" v-click><span>01</span><div><b>Compute the interior</b><small>Use local values first.</small></div></div>
-    <div class="halo-step" v-click><span>02</span><div><b>Exchange halo values</b><small>Send boundary state to neighbors.</small></div></div>
-    <div class="halo-step" v-click><span>03</span><div><b>Advance the grid</b><small>Update edge cells; coordinate the next step.</small></div></div>
-  </div>
-  <div class="halo-visual">
-    <div class="halo-label">PROCESSOR PATCH <span>LOCAL CELLS</span></div>
-    <div class="halo-grid">
-      <i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i>
-      <i class="halo-cell remote"></i><i class="halo-cell local"></i><i class="halo-cell local"></i><i class="halo-cell local"></i><i class="halo-cell remote"></i>
-      <i class="halo-cell remote"></i><i class="halo-cell local"></i><i class="halo-cell core">T</i><i class="halo-cell local"></i><i class="halo-cell remote"></i>
-      <i class="halo-cell remote"></i><i class="halo-cell local"></i><i class="halo-cell local"></i><i class="halo-cell local"></i><i class="halo-cell remote"></i>
-      <i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i><i class="halo-cell remote"></i>
-      <svg viewBox="0 0 320 320" aria-hidden="true"><path class="halo-flow flow-a" d="M38 160h70"/><path class="halo-flow flow-b" d="M282 160h-70"/><path class="halo-flow flow-c" d="M160 38v70"/><path class="halo-flow flow-d" d="M160 282v-70"/></svg>
-    </div>
-    <div class="halo-legend"><span><i class="legend-core"></i> owned by this rank</span><span><i class="legend-remote"></i> received from neighbors</span></div>
-  </div>
-</div>
-
-<div class="halo-takeaway"><b>Smaller patches have more boundary cells relative to their interior.</b></div>
-<div class="source">Conceptual halo exchange · MPI + domain decomposition · research paper §§3–5</div>
-
-<!--
-~1 min. Step through interior work, boundary exchange, and the next time step. The exact halo shape and synchronization pattern depends on the model and numerical scheme.
--->
-
----
-class: dcm-light
----
-
-<div class="section-head">Data</div>
-
-# Checkpoints and research outputs
-
-<div class="data-routes">
-  <div class="data-route restart-route">
-    <div class="route-overline">DURING THE RUN <span>A / RESILIENCE</span></div>
-    <div class="route-title">Restart coherently.</div>
-    <div class="checkpoint-strip"><i>rank 0</i><i>rank 1</i><i>rank 2</i><b>checkpoint</b></div>
-    <p>Save compatible model state so a failed run can resume from a known point.</p>
-    <div class="route-caption"><span class="route-dot"></span> restart image ≠ transaction log</div>
-  </div>
-
-  <div class="data-route publish-route">
-    <div class="route-overline">AFTER THE RUN <span>B / REUSE</span></div>
-    <div class="route-title">Make results interpretable.</div>
-    <div class="metadata-stack"><i>dataset</i><i>version</i><i>provenance</i><b>catalogue</b></div>
-    <p>Keep outputs with identifiers, metadata, and provenance so others can find and compare them.</p>
-    <div class="route-caption"><span class="route-dot"></span> storage + context = reusable science</div>
-  </div>
-</div>
-<div class="source">Research paper §§6–7 · ESGF federation discussed in the paper’s data architecture</div>
-
-<!--
-~1 min. Separate restart consistency from published data discovery. They are different guarantees at different stages of the workflow.
--->
-
----
-class: dcm-dark
----
-
-<div class="section-head">Parallel computing</div>
-
-# Splitting one run or distributing many
-
-<div class="scale-choice">
-  <div class="scale-option tightly-coupled">
-    <div class="option-label">One run, many processors</div>
-    <div class="chip-orchestra"><div class="chip chip-main">MODEL<br>GRID</div><div class="chip ch1">rank 0</div><div class="chip ch2">rank 1</div><div class="chip ch3">rank 2</div><div class="chip ch4">rank 3</div><i class="wire w1"></i><i class="wire w2"></i><i class="wire w3"></i><i class="wire w4"></i></div>
-    <h2>Tightly coupled</h2><p>Split a single simulation. Ranks exchange values every time step.</p>
-  </div>
-
-  <div class="scale-option ensemble-option">
-    <div class="option-label">Many runs, many computers</div>
-    <div class="ensemble-orbit"><div class="ensemble-sun">ONE<br>QUESTION</div><i>run 01</i><i>run 02</i><i>run 03</i><i>run 04</i><i>run 05</i><i>run 06</i></div>
-    <h2>Loosely coupled</h2><p>Give independent model runs to separate computers and compare outcomes.</p>
-  </div>
-</div>
-
-<div class="scale-insight"><b>CPDN uses volunteer computers to run more ensemble members.</b></div>
-<div class="source">CPDN, <a href="https://climateprediction.net/volunteer-your-computer" target="_blank">Volunteer your computer</a> · BOINC, <a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">About BOINC</a></div>
-
-<!--
-~1 min. The crucial architectural distinction: climate models use HPC to parallelize one run; volunteer computing can distribute many independent runs. CPDN’s sweet spot is ensemble scale, not low-latency coordination inside one run.
--->
-
----
-class: dcm-light
----
-
-<div class="section-head">Climateprediction.net</div>
-
-# How BOINC distributes the work
-
-<div class="boinc-flow">
-  <div class="flow-station" v-click><div class="station-icon scientist-icon"><i></i><i></i><i></i></div><span class="station-number">01</span><h3>Design an experiment</h3><p>Researchers define the model, scenario, and ensemble.</p></div>
-  <div class="flow-connector"><i></i><b>→</b></div>
-  <div class="flow-station" v-click><div class="station-icon server-icon"><i></i><i></i><i></i></div><span class="station-number">02</span><h3>BOINC assigns work</h3><p>CPDN uses BOINC to coordinate the volunteer project.</p></div>
-  <div class="flow-connector"><i></i><b>→</b></div>
-  <div class="flow-station" v-click><div class="station-icon home-icon"><i></i><i></i></div><span class="station-number">03</span><h3>Computers run models</h3><p>Climate simulations run on volunteers’ computers.</p></div>
-  <div class="flow-connector"><i></i><b>→</b></div>
-  <div class="flow-station" v-click><div class="station-icon results-icon"><i></i><i></i><i></i></div><span class="station-number">04</span><h3>Results return</h3><p>Outputs are collected to study climate questions.</p></div>
-</div>
-
-<div class="boinc-bottom">BOINC stands for Berkeley Open Infrastructure for Network Computing.</div>
-<div class="source">Climateprediction.net, <a href="https://climateprediction.net/" target="_blank">About CPDN</a> · <a href="https://climateprediction.net/volunteer-your-computer/technical-faqs" target="_blank">Technical FAQs</a></div>
-
-<!--
-~1 min. Follow one experiment from research design to a volunteer’s computer and back. CPDN describes running large ensembles and collecting completed model output for research.
--->
-
----
-class: dcm-light
----
-
-<div class="section-head">Climateprediction.net</div>
-
-# Sample architecture
-
-<div class="architecture-intro"><span class="architecture-key"><i></i> project services</span><span class="architecture-key"><i class="volunteer-key"></i> volunteer computers</span><span class="architecture-key"><i class="result-key"></i> returned results</span></div>
-
-```mermaid { scale: 0.91, theme: 'neutral' }
-flowchart LR
-  Research["Research team<br/>Scenario + ensemble"] --> Queue["CPDN / BOINC<br/>Work scheduler"]
-  Queue --> A["Volunteer A<br/>Model run 1"]
-  Queue --> B["Volunteer B<br/>Model run 2"]
-  Queue --> C["Volunteer C<br/>Model run 3"]
-  A --> Store["Returned outputs<br/>Collection + checks"]
-  B --> Store
-  C --> Store
-  Store --> Ensemble["Ensemble<br/>analysis"]
-
-  classDef projectNode fill:#dce9dc,stroke:#4d846d,color:#253d31,stroke-width:1.5px
-  classDef volunteerNode fill:#f4e3d5,stroke:#c98863,color:#4a392f,stroke-width:1.5px
-  classDef resultNode fill:#e3ead4,stroke:#8aa35e,color:#354333,stroke-width:1.5px
-  class Research,Queue projectNode
-  class A,B,C volunteerNode
-  class Store,Ensemble resultNode
-```
-
-<div class="architecture-note"><span>Volunteers run separate simulations. The project combines their outputs for analysis.</span></div>
-<div class="source">Climateprediction.net, <a href="https://climateprediction.net/volunteer-your-computer" target="_blank">Volunteer your computer</a> · BOINC, <a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">Platform overview</a></div>
-
-<!--
-~1 min. Trace one path: the project schedules independent model runs, each volunteer computer executes a run, and completed output is collected for ensemble analysis. This is a conceptual architecture; components are grouped to explain the flow rather than document a specific deployment.
--->
-
----
-class: dcm-light
----
-
-<div class="section-head">Climateprediction.net</div>
-
-# What volunteer computing can do
-
-<div class="tradeoff-layout">
-  <div class="tradeoff-visual">
-    <div class="ensemble-result-label">THE SCIENTIFIC PAYOFF</div>
-    <div class="ensemble-spread"><div class="spread-axis"><span>cooler</span><i></i><span>warmer</span></div><div class="spread-runs"><i style="--x:46%;--y:36%"></i><i style="--x:30%;--y:50%"></i><i style="--x:61%;--y:50%"></i><i style="--x:41%;--y:43%"></i><i style="--x:70%;--y:64%"></i><i style="--x:22%;--y:64%"></i><i style="--x:49%;--y:64%"></i><i style="--x:55%;--y:36%"></i><i style="--x:36%;--y:50%"></i><i style="--x:80%;--y:50%"></i><i style="--x:27%;--y:64%"></i><i style="--x:65%;--y:36%"></i></div><div class="spread-caption">many runs → a range of outcomes</div></div>
-    <div class="supported-questions"><span>long-term climate</span><span>extreme weather risk</span></div>
-  </div>
-  <div class="tradeoff-copy">
-    <div class="tradeoff-good"><div class="tradeoff-mark">+</div><div><b>More experiments</b><p>Volunteer resources can support large ensembles and varied research studies.</p></div></div>
-    <div class="tradeoff-limit"><div class="tradeoff-mark">−</div><div><b>Less predictable turnaround</b><p>Runs on home computers may take days to months. An unfinished run stays with its original volunteer.</p></div></div>
-  </div>
-</div>
-
-<div class="source">CPDN, <a href="https://climateprediction.net/volunteer-your-computer/technical-faqs" target="_blank">Technical FAQs</a> and <a href="https://climateprediction.net/volunteer-your-computer/system-requirements" target="_blank">System Requirements</a></div>
-
-<!--
-~1 min. State the scientific fit and the operational limit together. CPDN’s own guidance says model runs may take days to months and incomplete runs cannot be handed to another participant.
--->
-
----
-class: dcm-dark
----
-
-<div class="section-head">Privacy</div>
-
-# What CPDN records about volunteers
-
-<div class="privacy-layout">
-  <div class="privacy-details">
-    <div class="privacy-row"><span class="privacy-icon public-icon">↗</span><div><b>Displayed on CPDN</b><p>Your chosen account name and a summary of contributed work may be public.</p></div></div>
-    <div class="privacy-row"><span class="privacy-icon host-icon">⌘</span><div><b>Used to assign work</b><p>Computer details such as processor type and memory are recorded and shown.</p></div></div>
-    <div class="privacy-row"><span class="privacy-icon private-icon">✓</span><div><b>Kept off the public profile</b><p>CPDN says your email is not shown publicly or shared; network address and location are not shown.</p></div></div>
-  </div>
-</div>
-<div class="source">CPDN, <a href="https://climateprediction.net/volunteer-your-computer/rules-and-policies" target="_blank">Rules, Policies &amp; Privacy</a></div>
-
-<!--
-~1 min. Separate public science output from participant profile information. These details summarize the CPDN policy page; do not imply that every project’s settings are identical.
--->
-
----
-class: dcm-light
----
-
-<div class="section-head">Discussion</div>
-
-# Where should each simulation run?
-
-<div class="takeaway-grid">
-  <div><span>01</span><b>A model is a grid<br>evolving through time.</b></div>
-  <div><span>02</span><b>One simulation needs<br>fast neighbor exchange.</b></div>
-  <div><span>03</span><b>Many simulations can<br>run independently.</b></div>
-  <div><span>04</span><b>CPDN uses volunteers<br>to grow ensembles.</b></div>
-</div>
-
-<div class="closing-question"><b>Which workloads need a supercomputer, and which could run on volunteers’ computers?</b></div>
-<div class="source">Distributed climate modelling · Foundations of Distributed Systems · University of Basel</div>
-
-<!--
-~30 sec. Return to the main idea: match the level of coordination to the task. Invite the room to discuss which workloads need tight coupling and which can be distributed as independent runs.
--->
-
----
-class: dcm-light sources-slide
----
-
-<div class="section-head">Further reading</div>
-
-# References
-
-<div class="source-grid">
-  <div><span>CLIMATE MODEL FOUNDATIONS</span><a href="https://www.dkrz.de/en/about-en/aufgaben/dkrz-and-climate-research/DKRZ_Rolle" target="_blank">DKRZ · Climate research &amp; modelling</a><a href="https://www.ecmwf.int/en/research/modelling-and-prediction" target="_blank">ECMWF · Modelling &amp; prediction</a><a href="https://www.mpi-forum.org/docs/" target="_blank">MPI Forum · Message Passing Interface</a></div>
-  <div><span>CPDN &amp; VOLUNTEER COMPUTING</span><a href="https://climateprediction.net/" target="_blank">Climateprediction.net · Project overview</a><a href="https://climateprediction.net/volunteer-your-computer" target="_blank">CPDN · Volunteer your computer</a><a href="https://climateprediction.net/volunteer-your-computer/technical-faqs" target="_blank">CPDN · Technical FAQs</a><a href="https://boinc.berkeley.edu/download.php?all_platforms=1" target="_blank">BOINC · Platform overview</a></div>
-  <div><span>DATA, PRIVACY &amp; DISTRIBUTED SYSTEMS</span><a href="https://climateprediction.net/volunteer-your-computer/rules-and-policies" target="_blank">CPDN · Rules, policies &amp; privacy</a><a href="https://doi.org/10.1145/214451.214456" target="_blank">Chandy &amp; Lamport · Distributed snapshots</a><a href="https://doi.org/10.1145/1465482.1465560" target="_blank">Amdahl · Parallel scaling</a></div>
-</div>

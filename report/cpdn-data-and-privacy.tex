@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\usepackage{microtype}
+\usepackage[skip=0.65em]{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.08}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{\vspace{-1.5em}Data and Privacy in Distributed Climate Modelling\\[0.35em]
+  \large The Climateprediction.net case study}
+\author{Xander, Etienne, and Linus}
+\date{\normalsize Foundations of Distributed Systems Mini-Seminar\\
+  University of Basel, Autumn 2026}
+\hypersetup{
+  pdftitle={Data and Privacy in Distributed Climate Modelling},
+  pdfauthor={Xander, Etienne, and Linus}
+}
+
+\begin{document}
+\maketitle
+
+Climateprediction.net (CPDN) uses volunteer computers to run ensembles of climate simulations. An ensemble varies inputs such as initial conditions or model parameters across runs so that researchers can examine their effect on the distribution of outcomes. Each volunteer produces part of a scientific dataset that researchers must be able to locate, interpret and compare. The project also handles account and device information to coordinate participation. These two uses of metadata create different requirements for traceability and disclosure~\cite{massey,cpdn-policy}.
+
+\section{Data}
+
+\subsection{Sampling model state and scaling output}
+
+A gridded weather model evolves a state that includes fields such as temperature, pressure, humidity and wind. Starting from an initial state, it advances these fields using numerical time steps and inputs such as terrain or boundary conditions. The experiment specifies which fields to write and at what cadence. Scientific output records diagnostics for later analysis. A checkpoint records the state needed to resume an interrupted run. The memory footprint, checkpoint size and retained output volume answer different questions about the run.
+
+For dense fields with a common output grid and sampling rate, the uncompressed payload in bytes is
+\[
+  D = N_x N_y N_z \, V B S E ,
+\]
+where \(N_x,N_y,N_z\) are the grid dimensions, \(V\) is the number of fields, \(B\) is the number of bytes per value, \(S\) is the number of snapshots per run and \(E\) is the ensemble size. The seminar plot starts with a single \(100 \times 100\) layer, five eight-byte fields and one snapshot per simulated hour. It yields 9.6~MB a day in decimal units. Doubling both horizontal dimensions raises output to 38.4~MB a day. Extending the run to a year on the finer grid yields 14.0~GB. Twenty vertical levels take this to about 280~GB, and 1{,}000 such runs produce about 280~TB. The calculation assumes a common output cadence and precision throughout~\cite[slide~2]{seminar-slides}.
+
+\subsection{Data locality and federated access}
+
+CPDN uses the Berkeley Open Infrastructure for Network Computing (BOINC) to dispatch work units. A work unit identifies an independent run and the inputs required to execute it. The volunteer's BOINC client fetches those inputs and returns the expected output files to project servers. Each run carries its own evolving state, so it can continue during a temporary network interruption. The project can receive short progress reports separately from scientific output~\cite{cpdn-faq,boinc-flow}.
+
+In the configuration documented by Massey et al.\ in 2006, a run produced about 600~MB and local post-processing reduced the upload to about 12~MB. The transfer was approximately one fiftieth of the generated data volume. The example illustrates \emph{data locality}. Reducing the output on the volunteer host avoids moving intermediate fields over the network. The selection of diagnostics constrains later analysis. Daily mean temperature supports a study of average conditions. Locating the hour of a peak requires finer output or a separately computed diagnostic~\cite{massey,seminar-slides}.
+
+The same principle can apply when analysing archived data. The 2006 architecture used a central catalogue for parameters and file locations, with NetCDF outputs held by data servers at different institutions. A query could identify runs by their parameters and then send processing requests to the servers holding the relevant files. For example, to compute a sample mean across partitions of unequal size, each server can return its local sum and sample count. The analyst can divide the combined sum by the combined count and avoid transferring the source fields. A later CPDN-derived HadAM4 archive illustrates the scale of the task. Its catalogue record describes the scenarios and sampling resolution for a collection of about 8,400 files and 2~TB of six-hourly temperature data~\cite{massey,ceda}.
+
+\subsection{Consistency, partitioning and replication}
+
+The client--server architecture in FDS slide~4.1-5 explains the division of responsibilities. The project coordinates work and maintains the catalogue, while volunteers download inputs and return output through project services. The server that indexes results can be separate from the servers that hold the files~\cite{massey,fds-data}. The seminar's lecture map points to the FDS material on client--server architecture, transactions and replication~\cite[slide~4]{seminar-slides}.
+
+FDS slides~4.2-5 and~4.2-6 introduce transactions and atomicity. For independently executing work units, a useful boundary for consistency is the publication of a result. Suppose a run should return four files. The catalogue should mark the run complete only when all four are available and associated with its work unit, model version and experiment settings. One design would stage the files and publish a manifest listing the expected outputs when validation succeeds. A retry could use the same run identifier and file role, making repeated delivery of an identical file idempotent. This is an application of the transaction concept to result publication. BOINC supports project-defined output validation, and scientific validity also requires domain checks such as screening for physically implausible values~\cite{fds-data,boinc-flow}.
+
+The 2006 design \emph{partitioned} one dataset across multiple servers. Losing access to one server could therefore make its portion of the dataset unavailable. FDS slide~4.3-5 describes \emph{data replication}, which stores additional copies to improve availability or distribute reads. BOINC also supports \emph{computational replication}, where multiple executions of the same work unit can be compared by a validator. A climate ensemble varies configurations to sample scientific uncertainty. Its members contribute distinct evidence about the experiment~\cite{massey,fds-data,boinc-replication}.
+
+\clearpage
+\section{Privacy}
+
+\subsection{Participant metadata and the threat model}
+
+CPDN's scientific files contain simulated environmental fields. Its volunteer infrastructure also handles information about participants and their devices. The project requires an email address to register and describes that address as private to the project. A chosen account name and contribution summary may be public. The project collects hardware information such as processor type and memory to assign suitable work. The policy describes hardware information as publicly visible and says that details revealing the computer's location, such as its network address, are withheld~\cite{cpdn-policy}.
+
+A pseudonym can keep a volunteer's real name off a public profile. A reader can still link contributions that appear under that name, and reuse of the pseudonym across services can make identification easier. The project operator has the registration email and can associate contributions with the account. An observer of network traffic can potentially infer that a device contacted the project, even when the content of the exchange is protected. FDS Chapters~6.1, 6.2a and~6.4 ground this threat model in the information available to each observer and the records they can link~\cite{fds-privacy}.
+
+\subsection{Trust boundaries and data minimisation}
+
+The trust relationship also runs in the other direction. Volunteers authorise project software to run on privately owned machines. CPDN states that it tests its applications and digitally signs executables. Under the assumption that the signing key remains under the project's control, BOINC's signature verification authenticates the code and detects modification after signing. The application's access to personal files is governed by its runtime privileges and any isolation around it. CPDN's resource preferences allow volunteers to control when the software runs and how much computing capacity it can use~\cite{cpdn-policy,boinc-security}.
+
+Data minimisation can be applied at the boundary between the research catalogue and the services that manage participation. A public run record can expose an experiment identifier, model version, parameters and a file manifest. A scheduler may need host attributes to select suitable work, and a credit service may need a link to the account that completed it. Those uses can be supported by a restricted internal mapping. This preserves scientific provenance while reducing the number of public records that can be joined to a volunteer profile. Public hardware statistics can also be evaluated separately from the device attributes needed for scheduling~\cite{fds-privacy,cpdn-policy}.
+
+\subsection{Privacy mechanisms for specific releases and workloads}
+
+If the project published a histogram of volunteers by region, it could apply participant-level \emph{differential privacy}. Define neighbouring datasets as differing by one participant and assign each person to at most one region. Adding or removing one participant changes one count by at most one, giving the histogram an \(\ell_1\) sensitivity of one. A release with independent Laplace noise of scale \(1/\varepsilon\) in each count then provides \(\varepsilon\)-differential privacy under that definition. Smaller \(\varepsilon\) strengthens the guarantee at the cost of less precise counts. A programme of repeated releases would also need to account for its cumulative privacy budget~\cite[Ch.~6.2b]{fds-privacy}.
+
+\emph{Anonymous communication} could reduce the network-level link between a volunteer host and the project. A relay changes which endpoints different actors observe. An adversary that can monitor both sides may still correlate traffic by timing or volume. The project could continue using an authenticated account for work assignment and credit, which leaves the project able to link activity to that account~\cite[Ch.~6.4]{fds-privacy}.
+
+\emph{Homomorphic encryption} could support a study that combined climate data with sensitive household measurements. A volunteer host could compute selected statistics on ciphertexts and return an encrypted result for decryption by the key holder. The suitability of that approach would depend on the permitted operations and their computational cost~\cite[Ch.~6.3]{fds-privacy}.
+
+\section*{Conclusion}
+
+The CPDN case shows why the scope of an identifier matters. A scientific identifier needs to survive processing, upload and archiving so that a result can be matched to its inputs and evaluated. A participant identifier supports operational tasks such as assigning work and recording credit. A catalogue designed around experiment-level provenance can keep results comparable across a large ensemble without requiring participant-level information to travel with each result.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{0.25em}
+
+\bibitem{massey}
+N. Massey et al. \emph{Data access and analysis with distributed federated data servers in climateprediction.net}.
+Advances in Geosciences, 8, 49--56, 2006.
+\href{https://doi.org/10.5194/adgeo-8-49-2006}{doi:10.5194/adgeo-8-49-2006}.
+
+\bibitem{cpdn-policy}
+Climateprediction.net.
+\href{https://climateprediction.net/volunteer-your-computer/rules-and-policies}{\emph{Rules and Policies}}.
+Project website, accessed 6 December 2026.
+
+\bibitem{seminar-slides}
+Xander, Etienne, and Linus. \emph{Distributed climate modelling}.
+Foundations of Distributed Systems Mini-Seminar, University of Basel, Autumn 2026.
+Accompanying Slidev presentation, Data section, slides 2--4. Project source \texttt{DCM/slides.md}.
+
+\bibitem{cpdn-faq}
+Climateprediction.net.
+\href{https://climateprediction.net/volunteer-your-computer/technical-faqs}{\emph{Technical FAQs}}.
+Project website, accessed 6 December 2026.
+
+\bibitem{boinc-flow}
+BOINC.
+\href{https://github.com/BOINC/boinc/wiki/DataFlow}{\emph{Data Flow}}.
+Project documentation, accessed 6 December 2026.
+
+\bibitem{ceda}
+J. Lizana et al. \emph{Large ensemble of global mean temperatures: 6-hourly HadAM4 model run data using the Climateprediction.net platform}.
+NERC EDS Centre for Environmental Data Analysis, 2023.
+\href{https://doi.org/10.5285/9c41e3aa67024bbdad796290a861e968}{doi:10.5285/9c41e3aa67024bbdad796290a861e968}.
+
+\bibitem{fds-data}
+H. Schuldt. \emph{Foundations of Distributed Systems}, Chapter~4 (Data). University of Basel, Autumn 2026.
+\href{https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view}{4.1 Self-Organization},
+\href{https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view}{4.2 Distributed Transactions}, and
+\href{https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view}{4.3 Data Replication}.
+
+\bibitem{boinc-replication}
+BOINC.
+\href{https://github.com/BOINC/boinc/wiki/JobReplication}{\emph{Job Replication}}.
+Project documentation, accessed 6 December 2026.
+
+\bibitem{fds-privacy}
+I. Wagner. \emph{Foundations of Distributed Systems}, Chapter~6 (Privacy). University of Basel, Autumn 2026.
+\href{https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view}{6.1 Introduction},
+\href{https://drive.google.com/file/d/1yoUZz3QsvNHUpAoDIOOiH_bwPyWfJMzz/view}{6.2a Requirements},
+\href{https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view}{6.2b Differential Privacy},
+\href{https://drive.google.com/file/d/1ZtAzxncrSVtt3GZxTxL4tOEXP8T6pxtQ/view}{6.3 Homomorphic Encryption}, and
+\href{https://drive.google.com/file/d/1CQianr7jjqB01smLYerVu0DKtjZCCHFe/view}{6.4 Anonymous Communication}.
+
+\bibitem{boinc-security}
+BOINC.
+\href{https://github.com/BOINC/boinc/wiki/Security-in-volunteer-computing}{\emph{Security in Volunteer Computing}}.
+Project documentation, accessed 6 December 2026.
+
+\end{thebibliography}
+\end{document}

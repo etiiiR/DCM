@@ -32,10 +32,11 @@ The presentation starts with a small weather model, then explores the challenges
 
 ### 3. Communication
 
+- Why do computing nodes need to communicate during a weather simulation?
 - How do computers exchange information during a simulation?
-- When do computers need to synchronize?
+- How data dependencies affect synchronization?
 - What happens when communication becomes a bottleneck?
-- What happens when a computer fails?
+- How can simulation system recover from node or communication failures?
 
 ### 4. Data
 

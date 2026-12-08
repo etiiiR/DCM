@@ -203,6 +203,36 @@
   letter-spacing: -.045em;
 }
 
+.slidev-layout.dcm-light.dcm-figure {
+  background: #f6f9fd;
+  color: #142944;
+}
+
+.slidev-layout.dcm-figure h1 {
+  color: #142944;
+  margin-bottom: 22px;
+}
+
+.slidev-layout.dcm-figure h1 + p {
+  opacity: 1;
+}
+
+.slidev-layout.dcm-figure p {
+  margin: 12px 0;
+  line-height: 1.4;
+}
+
+.slidev-layout.dcm-figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 250px;
+}
+
+.slidev-layout.dcm-figure a {
+  color: #275a97;
+}
+
 .source {
   left: 66px;
   right: 66px;

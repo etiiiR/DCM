@@ -51,53 +51,77 @@ CPDN pools computing time donated by volunteers. Researchers run many versions o
 [About CPDN](https://climateprediction.net/) · [Climate ensembles](https://climateprediction.net/resources-for-schools/climate-ensembles)
 -->
 
----
-class: dcm-light dcm-figure dcm-template
----
+[//]: # (---)
 
-# What information must be exchanged?
+[//]: # (class: dcm-light dcm-figure dcm-template)
 
-## Communication · 1/3
+[//]: # (---)
 
-*Add one sentence identifying the model inputs, outputs or dependencies.*
+[//]: # ()
+[//]: # (# What information must be exchanged?)
 
-> Add a diagram showing who sends what to whom.
+[//]: # ()
+[//]: # (## Communication · 1/3)
 
-*Add the source or FDS lecture reference.*
+[//]: # ()
+[//]: # (*Add one sentence identifying the model inputs, outputs or dependencies.*)
 
----
-class: dcm-light dcm-figure dcm-template
----
+[//]: # ()
+[//]: # (> Add a diagram showing who sends what to whom.)
 
-# How a BOINC job moves through CPDN
+[//]: # ()
+[//]: # (*Add the source or FDS lecture reference.*)
 
-## Communication · 2/3
+[//]: # ()
+[//]: # (---)
 
-*Add one sentence about the exchange between the volunteer host and the project server.*
+[//]: # (class: dcm-light dcm-figure dcm-template)
 
-> Add a sequence diagram for job assignment, execution and upload.
+[//]: # (---)
 
-*Add the source or FDS lecture reference.*
+[//]: # ()
+[//]: # (# How a BOINC job moves through CPDN)
 
----
-class: dcm-light dcm-figure dcm-template
----
+[//]: # ()
+[//]: # (## Communication · 2/3)
 
-# Communication between model years
+[//]: # ()
+[//]: # (*Add one sentence about the exchange between the volunteer host and the project server.*)
 
-## Communication · 3/3
+[//]: # ()
+[//]: # (> Add a sequence diagram for job assignment, execution and upload.)
 
-*Add the main takeaway about the Weather@Home handoff.*
+[//]: # ()
+[//]: # (*Add the source or FDS lecture reference.*)
 
-> Add a diagram showing how the state at the end of one year starts the next job.
+[//]: # ()
+[//]: # (---)
 
-*Add the source or FDS lecture reference.*
+[//]: # (class: dcm-light dcm-figure dcm-template)
+
+[//]: # (---)
+
+[//]: # ()
+[//]: # (# Communication between model years)
+
+[//]: # ()
+[//]: # (## Communication · 3/3)
+
+[//]: # ()
+[//]: # (*Add the main takeaway about the Weather@Home handoff.*)
+
+[//]: # ()
+[//]: # (> Add a diagram showing how the state at the end of one year starts the next job.)
+
+[//]: # ()
+[//]: # (*Add the source or FDS lecture reference.*)
 
 ---
 class: dcm-light dcm-figure
 ---
 
 # Message Passing and Causality
+## Communication · 1/3
 <div class="grid grid-cols-[1.2fr_1fr] item-center gap-8 mt-6">
     <img 
         src="./figures/communication/haloExchange.webp"
@@ -116,10 +140,11 @@ class: dcm-light dcm-figure
 </div>
 
 ---
-class: dcm-light
+class: dcm-light dcm-figure
 ---
 
 # Communication Overhead
+## Communication · 2/4
 <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 32px; margin-top: 24px;">
     <img 
         src="./figures/communication/communication_overhead.webp"
@@ -145,10 +170,11 @@ $$
 </div>
 
 ---
-class: dcm-light
+class: dcm-light dcm-figure
 ---
 
 # Reliability and Fault Tolerance
+## Communication · 3/4
 
 <div style="font-size: 15px; line-height: 1.5;">
 It is difficult to distinguish a crashed node from a slow or unresponsive one. We can use timeout to detect a potential communication failures. For node failure, we can use checkpointing mechanism, which periodically save node's state to persistent storage. We can restart from the latest valid checkpoint instead of starting from the begining.
@@ -191,10 +217,11 @@ But for distributed simulation, the state from a single node is not enough; we n
 </style>
 
 ---
-class: dcm-light cpdn-comparison
+class: dcm-light cpdn-comparison dcm-figure
 ---
 
 # Communication in CPDN
+## Communication · 4/4
 
 <div class="cpdn-overview">
 <p class="cpdn-intro">
@@ -211,7 +238,7 @@ In CPDN, instead of distributing a single simulation across multiple volunteer c
 | Failure impact | Effect entire simulation | Failure isolation |
 
 ---
-class: dcm-light
+class: dcm-light dcm-figure
 ---
 
 # Scaling simulation output

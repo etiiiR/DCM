@@ -219,7 +219,7 @@ class: dcm-light dcm-figure
 
 ## Privacy · 1/3
 
-Volunteering creates records about the computer and its owner, such as account details and contribution history.
+**Pseudonymity** · Volunteers can use an alias on their public profile. Reusing that alias on a profile that identifies them can expose their CPDN contribution history.
 
 ![Three observers have different views. A public profile may show a chosen name, contribution summary and hardware details. The project operator has account information. A network observer may see connection endpoints and timing.](./figures/privacy-volunteer-visibility.png)
 
@@ -228,7 +228,7 @@ Volunteering creates records about the computer and its owner, such as account d
 <!--
 0:35
 
-CPDN can display a chosen account name, contribution summary and hardware details. Registration email stays off the public profile. The project operator can link the email to contributions, and a passive network observer may infer participation from connection endpoints or timing. A pseudonym can still link records. Reusing it on another service can connect a contribution history to a real identity.
+CPDN lets volunteers choose a public account name, so they can participate under a pseudonym. The public profile may show contributions under that name. The project operator can still link the account to its registration email. A public observer could identify a volunteer who reuses the same pseudonym on a profile that shows their real name. A network observer may infer participation from connection endpoints or timing.
 -->
 
 ---
@@ -255,18 +255,18 @@ The scientific catalogue needs the run identifier, model version and output meta
 class: dcm-light dcm-figure
 ---
 
-# Differential privacy for volunteer counts
+# Differential privacy as an improvement
 
 ## Privacy · 3/3
 
-If CPDN published regional participation counts, it could add random noise to limit what the totals reveal about any one volunteer.
+**Potential weakness** · If CPDN published exact counts by region, a change from zero to one in a small region could reveal who joined to someone with local knowledge.
 
 ![Theoretical Laplace error for regional volunteer counts. Privacy parameters 0.25, 0.5, 1 and 2 yield mean absolute errors of 4, 2, 1 and 0.5 volunteers per region respectively.](./figures/privacy-laplace-error.png)
 
-*Illustrative release. One region per volunteer.* [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
+**Proposed improvement** · Add calibrated noise to limit what the published counts reveal about any one volunteer. [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
 
 <!--
 0:35
 
-Suppose CPDN wanted to publish volunteer counts by region. Each volunteer contributes to at most one region, so adding or removing one person changes the histogram by at most one count. A trusted curator can add Laplace noise with scale one over epsilon. With epsilon at zero point five, the mean absolute error is two volunteers per region. Smaller epsilon strengthens privacy and increases the error.
+Suppose a small region’s published count goes from zero to one. Someone who knows who might have joined could infer that person’s participation. Differential privacy is a proposed improvement for this kind of release. With one region per volunteer, adding or removing one person changes the histogram by at most one count. At epsilon zero point five, the Laplace mechanism introduces a mean absolute error of two volunteers per region. The guarantee applies to the released counts. Public profiles require separate protections.
 -->

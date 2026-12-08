@@ -365,3 +365,55 @@
   text-underline-offset: 3px;
 }
 .source-grid a:hover { color: var(--forest); }
+
+.slidev-layout.cpdn-comparison .cpdn-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 24px;
+}
+.slidev-layout.cpdn-comparison .cpdn-overview img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.slidev-layout.cpdn-comparison .cpdn-overview .cpdn-intro {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.slidev-layout.cpdn-comparison table {
+  width: 100%;
+  margin: 18px 0 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 4px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.slidev-layout.cpdn-comparison th, .slidev-layout.cpdn-comparison td {
+  padding: 8px 12px;
+  border: 0;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.slidev-layout.cpdn-comparison th {
+  background: #355347;
+  color: #fff;
+}
+.slidev-layout.cpdn-comparison th:first-child {
+  width: 21%;
+  background: transparent;
+}
+.slidev-layout.cpdn-comparison td {
+  background: #f0f2eb;
+}
+.slidev-layout.cpdn-comparison td:first-child {
+  font-weight: 600;
+}
+.slidev-layout.cpdn-comparison td:last-child {
+  background: #e1ebdf;
+  color: #284a3a;
+}

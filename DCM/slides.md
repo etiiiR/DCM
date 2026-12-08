@@ -97,6 +97,123 @@ class: dcm-light dcm-figure dcm-template
 class: dcm-light dcm-figure
 ---
 
+# Message Passing and Causality
+<div class="grid grid-cols-[1.2fr_1fr] item-center gap-8 mt-6">
+    <img 
+        src="./figures/communication/haloExchange.webp"
+        alt="Neighboring grid exchanging boundary data"
+        class="w-full max-h-72 object-contain"
+    />
+    <div>
+        <h3 style="font-size: 18px;">Boundary Data Exchange</h3>
+        <ul style="font-size: 15px; line-height: 1.5;">
+            <li>In weather simulation processing, each node needs information from neighboring subdomains to calculate the next time step.</li>
+            <li>When we distribute a simulation across multiple computing nodes, each node has separate memory; then requires message passing. (For example MPI...)</li>
+            <li>Due to data dependencies, a node cannot compute its boundary cells for the next time step until it receives target data from its neighbors.</li>
+            <li>This introduces a happened-before causal dependency. Synchronization is necessary</li>
+        </ul>
+    </div>
+</div>
+
+---
+class: dcm-light
+---
+
+# Communication Overhead
+<div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 32px; margin-top: 24px;">
+    <img 
+        src="./figures/communication/communication_overhead.webp"
+        alt="Neighboring grid exchanging boundary data"
+        class="w-full max-h-72 object-contain"
+    />
+    <div>
+        <h3 style="font-size: 18px;">More Nodes <strong>≠</strong> Better Performance</h3>
+        <ul style="font-size: 15px; line-height: 1.5;">
+            <li>For fixed problem size, if we increase the number of computing nodes, the workload per node will decrease. However, dividing the computation domain into small subdomain creates more internal boundaries.</li>
+            <li>In theory, the communication and synchronization overhead can outweigh the benefits of parallelization.</li>
+            <li>Therefore, reducing unnecessary communication and coordination is important for scalability</li>
+        </ul>
+    </div>
+
+<div style="grid-column: 1 / -1; text-align: center;">
+
+$$
+T_{total}(n) = \frac{T_1}{n} + T_{overhead}(n)
+$$
+
+</div>
+</div>
+
+---
+class: dcm-light
+---
+
+# Reliability and Fault Tolerance
+
+<div style="font-size: 15px; line-height: 1.5;">
+It is difficult to distinguish a crashed node from a slow or unresponsive one. We can use timeout to detect a potential communication failures. For node failure, we can use checkpointing mechanism, which periodically save node's state to persistent storage. We can restart from the latest valid checkpoint instead of starting from the begining.
+But for distributed simulation, the state from a single node is not enough; we need a consistent global state, which relates to the distributed snapshot.
+</div>
+
+<div class="recovery-flow">
+  <div>
+    <span>Message loss</span><span aria-hidden="true">→</span>
+    <strong>Retransmission</strong>
+  </div>
+  <div>
+    <span>Unresponsive Node</span><span aria-hidden="true">→</span>
+    <strong>Timeout and retry</strong>
+  </div>
+  <div>
+    <span>Node crash</span><span aria-hidden="true">→</span>
+    <strong>Checkpoint and restart</strong>
+  </div>
+</div>
+
+<style>
+.recovery-flow {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+.recovery-flow > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1.25fr);
+  align-items: center;
+  padding: 18px 24px;
+  border-left: 4px solid #649076;
+  background: #e9eee4;
+  font-size: 20px;
+}
+.recovery-flow span[aria-hidden] {
+  color: #518a70;
+}
+</style>
+
+---
+class: dcm-light cpdn-comparison
+---
+
+# Communication in CPDN
+
+<div class="cpdn-overview">
+<p class="cpdn-intro">
+In CPDN, instead of distributing a single simulation across multiple volunteer computers, CPDN distributes independent simulation runs. Therefore, computing nodes do not need to exchange boundary data or synchronize with each other during computation. (Asynchronous) For failure tolerance, each volunteer can checkpoint and recover independently. This significantly reduces the communication overhead and isolates the failures, making large-scale scalability possible.
+</p>
+<img src="./figures/communication/cpdnCommunication.webp" alt="CPDN communication diagram" width="1478" height="634" />
+</div>
+
+|        | Tightly Coupled Simulation | CPDN |
+| :--- | :--- | :--- |
+| Synchronization | Required between nodes | Independent simulation |
+| Communication | Frequent Halo exchange | Asynchronous client-server communication |
+| Recovery | Distributed snapshot | Local checkpointing |
+| Failure impact | Effect entire simulation | Failure isolation |
+
+---
+class: dcm-light
+---
+
 # Scaling simulation output
 
 ## Data · 1/3

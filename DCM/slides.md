@@ -19,7 +19,7 @@ mdc: true
   </div>
   <div class="cover-byline">
     <span>Xander, Etienne and Linus</span>
-    <span>University of Basel · Autumn 2026</span>
+    <span>University of Basel · HS 2026</span>
   </div>
 </div>
 

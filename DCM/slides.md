@@ -177,40 +177,61 @@ class: dcm-light dcm-figure dcm-template
 
 ## Computation · 1/3
 
-*Add one sentence about what the model computes at each time step.*
+- Subdividing 3D space scales $O(N^3)$
+- Higher resolution forces smaller timesteps to avoid numerical instability
+- Final theoretical scaling is $O(N^4)$
 
-> Add a plot or diagram showing the effect of grid resolution or simulation length.
+<div class="text-xs">
 
-*Add the source or FDS lecture reference.*
+| **Model**           | **Type**                        | **Time Step**                        | **Approx. Grid Spacing**                                 | **Vertical Levels**            |
+|-----------------|-----------------------------|----------------------------------|----------------------------------------------------------------------|----------------------------|
+| HadCM3 / HadSM3 | Global Coupled / Slab Ocean | 30m - 3h (Atmosphere) 1h (Ocean) | ~280 km $\times$ 295 km (Atmosphere) ~140 km $\times$ 100 km (Ocean) | 19 (Atmosphere) 20 (Ocean) |
+| HadAM3P         | Global Atmosphere-Only      | 10m - 3h                         | ~140 km $\times$ 150 km                                              | 19                         |
+| HadAM4          | Global Atmosphere-Only      | 15m                              | ~90 km or ~60 km                                                     | 38 to 85                   |
+| HadRM3P         | Nested Regional Model       | 5m                               | ~50 km $\times$ 50 km ~25 km $\times$ 25 km                          | 19                         |
+
+</div>
+
+https://climateprediction.net/resources-for-schools/models-used-in-cpdn
 
 ---
-class: dcm-light dcm-figure dcm-template
+class: dcm-light dcm-figure dcm-template flex flex-col
 ---
 
 # How CPDN distributes the computation
 
 ## Computation · 2/3
 
-*Add one sentence about the work assigned to a volunteer computer.*
+<div class="my-auto">
 
-> Add a diagram showing how ensemble members are assigned to hosts.
+- Every volunteer computer runs an independent simulation
+- Results get combined into **Probability Density Funcions**
+  - Filtering: some results will not be physically plausible
+  - Weighting: each run gets weighted according to its historical accuarcy
+  - Interpolating: estimate the result of parameter combination that were not simulated
+  - Comparison: use independent models to prevent structural overconfidence
+  
+Grusdt et al. (2026). On combining climate models into weighted ensembles 10.5194/esd-17-1589-2026. 
 
-*Add the source or FDS lecture reference.*
+</div>
 
 ---
-class: dcm-light dcm-figure dcm-template
+class: dcm-light dcm-figure dcm-template flex flex-col
 ---
 
-# What volunteer computing can scale
+
+# How CPDN scales
 
 ## Computation · 3/3
 
-*Add the main takeaway about the workload CPDN can distribute.*
+<div class="my-auto">
 
-> Add a visual showing what can run in parallel and what depends on earlier work.
+- CPDN is Embarrassingly Parallel during the simulation
+- Single simulations still suffer from strong dependencies
+- Number of simulations scales linearly
+- Simulation resolutions hits a wall on consumer hardware
 
-*Add the source or FDS lecture reference.*
-
+</div>
 ---
 class: dcm-light dcm-figure
 ---

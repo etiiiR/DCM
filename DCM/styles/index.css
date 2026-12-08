@@ -25,8 +25,8 @@
   align-items: center;
   gap: 34px;
   padding: 53px 57px 51px 61px;
-  color: #f4f7ff;
-  background: radial-gradient(ellipse at 86% 35%, #213b66, #142542 58%, #0b1328);
+  color: #142944;
+  background: #fff;
 }
 
 .cover-copy {
@@ -39,14 +39,14 @@
 
 .slidev-layout.dcm-cover .cover-course {
   margin: 2px 0 0;
-  color: #a8c6f4;
+  color: #275a97;
   font: 600 14px/1.4 var(--sans);
   letter-spacing: .02em;
 }
 
 .slidev-layout.dcm-cover h1 {
   margin: 0 0 19px;
-  color: #f4f7ff;
+  color: #142944;
   font: 400 59px/1.02 Georgia, serif;
   letter-spacing: -.05em;
 }
@@ -54,7 +54,7 @@
 .slidev-layout.dcm-cover h1 + .cover-subtitle {
   max-width: 350px;
   margin: 0;
-  color: #c2d2eb;
+  color: #28476d;
   font: 400 19px/1.45 var(--sans);
   opacity: 1;
 }
@@ -64,23 +64,23 @@
   gap: 5px;
   width: 86%;
   padding-top: 16px;
-  border-top: 1px solid #405574;
-  color: #e8efff;
+  border-top: 1px solid #d3dfef;
+  color: #142944;
   font: 14px/1.45 var(--sans);
 }
 
 .cover-byline span:last-child {
-  color: #adc2df;
+  color: #435b78;
   font-size: 12px;
 }
 
 .cover-illustration {
   overflow: hidden;
   margin: 0;
-  border: 1px solid #49648b;
+  border: 1px solid #d3dfef;
   border-radius: 10px;
-  background: #142440;
-  box-shadow: 0 20px 47px #080e2370;
+  background: #fff;
+  box-shadow: 0 14px 32px #14294414;
 }
 
 .cover-illustration img {
@@ -95,14 +95,14 @@
   justify-content: space-between;
   gap: 12px;
   padding: 13px 15px;
-  color: #adc2df;
+  color: #435b78;
   font: 11px/1.4 var(--sans);
 }
 
 .cover-illustration figcaption strong {
   display: block;
   margin-bottom: 2px;
-  color: #e8efff;
+  color: #142944;
   font-size: 13px;
   font-weight: 600;
 }

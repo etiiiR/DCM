@@ -122,6 +122,90 @@ Finally, the documented architecture partitioned one copy of the dataset across 
 -->
 
 ---
+class: dcm-light dcm-figure dcm-template
+---
+
+# What makes a climate simulation expensive?
+
+**Computation · Template 1/3**
+
+*Add one sentence about what the model computes at each time step.*
+
+> Add a plot or diagram showing the effect of grid resolution or simulation length.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# How CPDN distributes the computation
+
+**Computation · Template 2/3**
+
+*Add one sentence about the work assigned to a volunteer computer.*
+
+> Add a diagram showing how ensemble members are assigned to hosts.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# What volunteer computing can scale
+
+**Computation · Template 3/3**
+
+*Add the main takeaway about the workload CPDN can distribute.*
+
+> Add a visual showing what can run in parallel and what depends on earlier work.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# What information must be exchanged?
+
+**Communication · Template 1/3**
+
+*Add one sentence identifying the model inputs, outputs or dependencies.*
+
+> Add a diagram showing who sends what to whom.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# How a BOINC job moves through CPDN
+
+**Communication · Template 2/3**
+
+*Add one sentence about the exchange between the volunteer host and the project server.*
+
+> Add a sequence diagram for job assignment, execution and upload.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# Communication between model years
+
+**Communication · Template 3/3**
+
+*Add the main takeaway about the Weather@Home handoff.*
+
+> Add a diagram showing how the state at the end of one year starts the next job.
+
+*Add the source or FDS lecture reference.*
+
+---
 class: dcm-light dcm-figure
 ---
 

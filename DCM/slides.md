@@ -121,7 +121,7 @@ class: dcm-light dcm-figure
 ---
 
 # Message Passing and Causality
-## Communication · 1/3
+## Communication · 1/4
 <div class="grid grid-cols-[1.2fr_1fr] item-center gap-8 mt-6">
     <img 
         src="./figures/communication/haloExchange.webp"
@@ -160,7 +160,7 @@ class: dcm-light dcm-figure
         </ul>
     </div>
 
-<div style="grid-column: 1 / -1; text-align: center;">
+<div style="grid-column: 1 / -1; text-align: center; margin-top: -42px; font-size: 0.82em;">
 
 $$
 T_{total}(n) = \frac{T_1}{n} + T_{overhead}(n)
@@ -329,10 +329,10 @@ class: dcm-light dcm-figure dcm-template
 
 | **Model**           | **Type**                        | **Time Step**                        | **Approx. Grid Spacing**                                 | **Vertical Levels**            |
 |-----------------|-----------------------------|----------------------------------|----------------------------------------------------------------------|----------------------------|
-| HadCM3 / HadSM3 | Global Coupled / Slab Ocean | 30m - 3h (Atmosphere) 1h (Ocean) | ~280 km $\times$ 295 km (Atmosphere) ~140 km $\times$ 100 km (Ocean) | 19 (Atmosphere) 20 (Ocean) |
-| HadAM3P         | Global Atmosphere-Only      | 10m - 3h                         | ~140 km $\times$ 150 km                                              | 19                         |
+| HadCM3 / HadSM3 | Global Coupled / Slab Ocean | 30m - 3h (Atmosphere) 1h (Ocean) | ~280 km × 295 km (Atmosphere) ~140 km × 100 km (Ocean) | 19 (Atmosphere) 20 (Ocean) |
+| HadAM3P         | Global Atmosphere-Only      | 10m - 3h                         | ~140 km × 150 km                                                     | 19                         |
 | HadAM4          | Global Atmosphere-Only      | 15m                              | ~90 km or ~60 km                                                     | 38 to 85                   |
-| HadRM3P         | Nested Regional Model       | 5m                               | ~50 km $\times$ 50 km ~25 km $\times$ 25 km                          | 19                         |
+| HadRM3P         | Nested Regional Model       | 5m                               | ~50 km × 50 km ~25 km × 25 km                                        | 19                         |
 
 </div>
 

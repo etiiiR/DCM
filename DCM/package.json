@@ -15,5 +15,8 @@
   },
   "overrides": {
     "image-size": "2.0.4"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.65.2"
   }
 }

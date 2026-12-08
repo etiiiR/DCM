@@ -210,11 +210,14 @@
 
 .slidev-layout.dcm-figure h1 {
   color: #142944;
-  margin-bottom: 22px;
+  margin-bottom: 5px;
 }
 
-.slidev-layout.dcm-figure h1 + p {
-  opacity: 1;
+.slidev-layout.dcm-figure h1 + h2 {
+  margin: 0 0 12px;
+  color: #275a97;
+  font: 600 14px/1.4 var(--sans);
+  letter-spacing: .025em;
 }
 
 .slidev-layout.dcm-figure p {
@@ -226,7 +229,7 @@
   display: block;
   width: auto;
   max-width: 100%;
-  max-height: 250px;
+  max-height: 240px;
 }
 
 .slidev-layout.dcm-figure a {

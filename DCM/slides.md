@@ -52,10 +52,54 @@ CPDN pools computing time donated by volunteers. Researchers run many versions o
 -->
 
 ---
+class: dcm-light dcm-figure dcm-template
+---
+
+# What information must be exchanged?
+
+## Communication · 1/3
+
+*Add one sentence identifying the model inputs, outputs or dependencies.*
+
+> Add a diagram showing who sends what to whom.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# How a BOINC job moves through CPDN
+
+## Communication · 2/3
+
+*Add one sentence about the exchange between the volunteer host and the project server.*
+
+> Add a sequence diagram for job assignment, execution and upload.
+
+*Add the source or FDS lecture reference.*
+
+---
+class: dcm-light dcm-figure dcm-template
+---
+
+# Communication between model years
+
+## Communication · 3/3
+
+*Add the main takeaway about the Weather@Home handoff.*
+
+> Add a diagram showing how the state at the end of one year starts the next job.
+
+*Add the source or FDS lecture reference.*
+
+---
 class: dcm-light dcm-figure
 ---
 
 # Scaling simulation output
+
+## Data · 1/3
 
 An **ensemble** is a set of simulations with different starting conditions or model settings. Researchers can compare ensembles to estimate how often heatwaves occur in different climates.
 
@@ -76,6 +120,8 @@ class: dcm-light dcm-figure
 ---
 
 # Data locality in CPDN
+
+## Data · 2/3
 
 **BOINC** is the software that downloads jobs to volunteers’ PCs and uploads results to CPDN.
 
@@ -103,6 +149,8 @@ class: dcm-light dcm-figure
 
 # Distributed data management in FDS
 
+## Data · 3/3
+
 CPDN’s central catalogue tells researchers which servers hold the files for each simulation.
 
 ![Two archive layouts. Partitioning stores A on server 1 and B on server 2. Replication stores both A and B on each server.](./figures/archive-partitioning-replication.png)
@@ -127,7 +175,7 @@ class: dcm-light dcm-figure dcm-template
 
 # What makes a climate simulation expensive?
 
-**Computation · Template 1/3**
+## Computation · 1/3
 
 *Add one sentence about what the model computes at each time step.*
 
@@ -141,7 +189,7 @@ class: dcm-light dcm-figure dcm-template
 
 # How CPDN distributes the computation
 
-**Computation · Template 2/3**
+## Computation · 2/3
 
 *Add one sentence about the work assigned to a volunteer computer.*
 
@@ -155,7 +203,7 @@ class: dcm-light dcm-figure dcm-template
 
 # What volunteer computing can scale
 
-**Computation · Template 3/3**
+## Computation · 3/3
 
 *Add the main takeaway about the workload CPDN can distribute.*
 
@@ -164,52 +212,12 @@ class: dcm-light dcm-figure dcm-template
 *Add the source or FDS lecture reference.*
 
 ---
-class: dcm-light dcm-figure dcm-template
----
-
-# What information must be exchanged?
-
-**Communication · Template 1/3**
-
-*Add one sentence identifying the model inputs, outputs or dependencies.*
-
-> Add a diagram showing who sends what to whom.
-
-*Add the source or FDS lecture reference.*
-
----
-class: dcm-light dcm-figure dcm-template
----
-
-# How a BOINC job moves through CPDN
-
-**Communication · Template 2/3**
-
-*Add one sentence about the exchange between the volunteer host and the project server.*
-
-> Add a sequence diagram for job assignment, execution and upload.
-
-*Add the source or FDS lecture reference.*
-
----
-class: dcm-light dcm-figure dcm-template
----
-
-# Communication between model years
-
-**Communication · Template 3/3**
-
-*Add the main takeaway about the Weather@Home handoff.*
-
-> Add a diagram showing how the state at the end of one year starts the next job.
-
-*Add the source or FDS lecture reference.*
-
----
 class: dcm-light dcm-figure
 ---
 
 # Who can see volunteer metadata?
+
+## Privacy · 1/3
 
 Volunteering creates records about the computer and its owner, such as account details and contribution history.
 
@@ -229,6 +237,8 @@ class: dcm-light dcm-figure
 
 # Separate research output from account data
 
+## Privacy · 2/3
+
 Researchers need to trace each result to its model settings. CPDN can keep volunteer account details in a restricted record.
 
 ![Data minimisation example. A public scientific catalogue holds run IDs, model versions and outputs. Restricted participation services hold account details, host capabilities and credit records. Access to the mapping between runs and accounts is restricted.](./figures/privacy-data-minimisation.png)
@@ -246,6 +256,8 @@ class: dcm-light dcm-figure
 ---
 
 # Differential privacy for volunteer counts
+
+## Privacy · 3/3
 
 If CPDN published regional participation counts, it could add random noise to limit what the totals reveal about any one volunteer.
 

@@ -37,7 +37,7 @@ For an ensemble with a common dense output grid, sampling interval and numerical
 \[
   D = N_x N_y N_z \, V B S E \quad \mathrm{bytes},
 \]
-where \(N_x,N_y,N_z\) are the grid dimensions, \(V\) is the number of fields, \(B\) is the number of bytes per value, \(S\) is the number of snapshots per run and \(E\) is the ensemble size. With five 64-bit values per cell and hourly sampling, a \(100 \times 100\) grid produces 9.6~MB per simulated day. Doubling the resolution along both horizontal axes increases the volume by a factor of four. At the finer resolution, a year of output for 20 vertical levels occupies about 280~GB per run. A 1{,}000-member ensemble reaches about 280~TB. These are decimal units, and the estimate counts only the field values before compression. The six configurations in the seminar plot isolate the effect of changing one factor at a time~\cite[slide~2]{seminar-slides}.
+where \(N_x,N_y,N_z\) are the grid dimensions, \(V\) is the number of fields, \(B\) is the number of bytes per value, \(S\) is the number of snapshots per run and \(E\) is the ensemble size. With five 64-bit values per cell and hourly sampling, a \(100 \times 100\) grid produces 9.6~MB per simulated day. Doubling the resolution along both horizontal axes increases the volume by a factor of four. At the finer resolution, a year of output for 20 vertical levels occupies about 280~GB per run. A 1{,}000-member ensemble reaches about 280~TB. These are decimal units, and the estimate counts only the field values before compression. The six configurations in the seminar plot isolate the effect of changing one factor at a time~\cite[slide~5]{seminar-slides}.
 
 \subsection{Data locality and federated query processing}
 
@@ -53,7 +53,7 @@ The client--server model in FDS slide~\mbox{4.1-5} describes the division of res
 
 FDS slides~\mbox{4.2-5} and~\mbox{4.2-6} introduce transaction atomicity. For result ingestion, an application-level publication invariant is that a run becomes visible as complete only after all expected files pass validation and can be resolved from its metadata. A possible implementation stages files and publishes a manifest in a single catalogue update, once the referenced files are durably stored. Repeated delivery of an identical file can be handled idempotently by reusing the same run identifier and file role and verifying the content digest. BOINC supports project-defined validation. File integrity and completeness can be checked at ingestion. Scientific validity also requires domain checks such as screening for physically implausible values~\cite{fds-data,boinc-flow}.
 
-The 2006 design \emph{partitioned} one copy of the dataset across servers. If a server became unavailable, queries requiring its partition could fail. \emph{Data replication}, covered in FDS slide~\mbox{4.3-5}, places copies of the same data on additional servers to improve availability or share read load. BOINC also supports \emph{computational replication}, which repeats a work unit to validate its output. The ensemble consists of simulations with distinct configurations for scientific comparison~\cite{massey,fds-data,boinc-replication}. The presentation maps these concepts to their FDS lecture slides~\cite[slide~4]{seminar-slides}.
+The 2006 design \emph{partitioned} one copy of the dataset across servers. If a server became unavailable, queries requiring its partition could fail. \emph{Data replication}, covered in FDS slide~\mbox{4.3-5}, places copies of the same data on additional servers to improve availability or share read load. BOINC also supports \emph{computational replication}, which repeats a work unit to validate its output. The ensemble consists of simulations with distinct configurations for scientific comparison~\cite{massey,fds-data,boinc-replication}. The presentation maps these concepts to their FDS lecture slides~\cite[slide~7]{seminar-slides}.
 
 \clearpage
 \section{Privacy in volunteer computing}
@@ -99,7 +99,7 @@ Project website, accessed 6 December 2026.
 \bibitem{seminar-slides}
 Xander, Etienne, and Linus. \emph{Distributed climate modelling}.
 Foundations of Distributed Systems Mini-Seminar, University of Basel, Autumn 2026.
-Accompanying Slidev presentation, Data section, slides 2--4. Project source \texttt{DCM/slides.md}.
+Accompanying Slidev presentation, Data section, slides 5--7. Project source \texttt{DCM/slides.md}.
 
 \bibitem{cpdn-faq}
 Climateprediction.net.

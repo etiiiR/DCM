@@ -212,11 +212,11 @@ In this example, 1,000 runs at 280 GB each produce **280 TB** of uncompressed ou
 <!--
 **3:10–4:05** · 55 sec · Part 4 of 10
 
-Start with a single day. We have 10,000 cells, 40 bytes per cell and 24 snapshots. That gives 9.6 million bytes. The model may update much more often than we save its output.
+How much data does a climate simulation produce? Let’s start with a grid of 100 by 100 cells. Every hour, we save five values per cell, including temperature and pressure. At eight bytes per value, that gives us 9.6 megabytes per day.
 
-Doubling the number of cells along each horizontal axis gives four times the output. At that resolution a year takes about 14 GB. With 20 vertical levels, the same year takes about 280 GB. The horizontal axis is logarithmic.
+Each row changes one setting. Doubling the resolution in both directions gives us four times as much data. Extend the simulation to a year and add twenty vertical levels, and we reach about 280 gigabytes.
 
-We can now ask how often a heatwave occurs across different runs. CPDN distributes the runs among volunteers. If each PC kept and sent every field, how much data would have to cross the network?
+Now imagine an ensemble of a thousand runs with slightly different starting conditions. That’s 280 terabytes before compression. How much of that data actually needs to travel over the network?
 
 **Sources**
 
@@ -244,13 +244,15 @@ Processing results on the volunteer’s PC cuts the amount sent over the network
 <!--
 **4:05–5:15** · 1 min 10 sec · Part 5 of 10
 
-The previous slide was a calculation. These numbers come from a separate CPDN experiment. BOINC fetched the job, and the model ran on a volunteer’s computer. Processing the data there reduced the upload to about 2% of the original volume.
+The previous slide was an example calculation. These numbers come from a real CPDN experiment described in 2006.
 
-Suppose we want to know how many hours exceeded 35 °C. A daily average loses that detail. The PC could count those hours locally and return the count. This is an example of what researchers might request.
+BOINC delivers a simulation job to a volunteer’s computer. That computer can process the output locally before sending results back. This is what we mean by data locality.
 
-In the later weather@home study, a PC ran the global and regional models together for one model year. It returned the final model state so the next job could continue that run. Different ensemble members could progress independently.
+Look at the two bars. The simulation generated about 600 megabytes, but the computer uploaded only 12. That’s a 98 percent reduction.
 
-Even selected results add up. One later CPDN dataset in the CEDA archive contains roughly 8,400 files totalling 2 TB. How do researchers find a specific run?
+The trade-off is what we can learn later. Suppose we save only the daily average temperature. We can no longer tell how many hours exceeded 35 degrees. We’d need to count those hours before discarding the hourly readings.
+
+Weather at Home also keeps the global and regional models together on one computer. Once the results come back, how do researchers find a particular run?
 
 **Sources**
 
@@ -283,18 +285,21 @@ One way to apply **atomicity** is to mark a result complete only after all its f
 <!--
 **5:15–6:30** · 1 min 15 sec · Part 6 of 10
 
-Suppose we need the temperature output for run A. The catalogue tells us which server has it and which model settings produced it. That link lets us trace the result back to the experiment.
+Suppose we need the temperature output for run A. Our client asks CPDN’s central catalogue which server holds the files and which model settings produced them. That’s a **client–server architecture**.
 
-In this simplified version of the 2006 layout, each server holds a different run. If Server 1 goes offline, we can still fetch B. The catalogue can locate A, but it cannot supply the missing file.
+The middle column illustrates **partitioning** in CPDN’s 2006 archive. The servers shared one copy of the dataset. In our example, if Server 1 goes offline, we can still download B, but A is unavailable.
 
-The right column adds a second copy of each run. Both remain accessible if one server fails, at twice the storage cost in this example. Two copies of A still count as one simulation.
+BOINC can run the same job on multiple computers to check whether the results agree. That’s **computational replication**.
 
-Now suppose A has four files. The server can receive them separately, validate all four and commit their catalogue links together. If the transaction fails, it commits none. This is a proposed use of atomicity. It applies to catalogue entries, independently of the file transfers.
+The right column shows how **data replication** could improve availability. We could store both runs on both servers. Either server could then fail without interrupting access to the results, at twice the storage cost.
+
+Finally, suppose run A has four files. We could use **atomicity** to publish them together. The files can arrive separately. Once all four pass validation, a single transaction publishes all four catalogue links or none.
 
 **Sources**
 
 - Massey et al. (2006), Data access and analysis with distributed federated data servers in climateprediction.net, sections 2.2 and 3. https://doi.org/10.5194/adgeo-8-49-2006
 - The 2006 paper describes distributed storage and a central metadata database. The two-server example simplifies that design. Full replication and atomic publication are teaching examples.
+- BOINC, [Job replication](https://github.com/BOINC/boinc/wiki/Job-replication). Projects can optionally run the same job on multiple hosts to validate results.
 - H. Schuldt, FDS 4.1, slide 5, client–server architecture. https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view
 - H. Schuldt, FDS 4.2, slides 5–6, transaction atomicity. https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view
 - H. Schuldt, FDS 4.3, replication and availability. https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view
@@ -317,9 +322,11 @@ class: dcm-light dcm-figure
 <!--
 **6:30–7:05** · 35 sec · Part 7 of 10
 
-CPDN may display a chosen name, contribution history and hardware details. It keeps the registration email and the computer’s network address off the public website.
+So far, we’ve talked about simulation data. What can people learn about the volunteers?
 
-Imagine a volunteer called Ridge42. A personal site that shows both Ridge42 and a real name could link the two profiles. The observer in the third column has a different view. Someone on the network path may infer participation from traffic patterns, without seeing the account.
+A public profile might show a username and contribution history. The project operator also knows the registration email. Someone observing network traffic might infer that a person participates.
+
+This is where pseudonymity has limits. If I use the same username on CPDN and a personal website that shows my real name, someone could link the two profiles.
 
 **Sources**
 
@@ -346,9 +353,11 @@ Researchers need to trace each result to its model settings. CPDN can keep volun
 <!--
 **7:05–7:40** · 35 sec · Part 7 of 10
 
-Suppose we want to check a heatwave in run A. We need the model version, the starting conditions and the temperature files. The volunteer’s email would tell us nothing about that heatwave.
+Suppose we want to check a heatwave in run A. We need the model settings and temperature files. We don’t need the volunteer’s email address.
 
-The service that awards credit still needs a private link between the job and the account. Use a separate research ID and restrict access to the mapping. If a public task page exposes the same identifier, someone could join the records again.
+That’s the idea behind data minimisation. We could give researchers a separate run ID and keep the link to the volunteer’s account private.
+
+CPDN could still award credit. Restricting that link would improve unlinkability by making it harder for outsiders to connect a result to a person.
 
 **Sources**
 
@@ -374,7 +383,11 @@ class: dcm-light dcm-figure
 <!--
 **7:40–8:20** · 40 sec · Part 8 of 10
 
-Suppose a small region’s published count goes from zero to one. Someone who knows who might have joined could infer that person’s participation. Differential privacy is a proposed improvement for this kind of release. With one region per volunteer, adding or removing one person changes the histogram by at most one count. At epsilon zero point five, the Laplace mechanism introduces a mean absolute error of two volunteers per region. The guarantee applies to the released counts. Public profiles require separate protections.
+Even a simple count can reveal personal information. Imagine a small region where the number of volunteers rises from zero to one. A neighbour who knew someone was considering joining might guess who signed up.
+
+Differential privacy could reduce that risk by adding carefully calibrated random noise to the counts.
+
+Look at the graph. A smaller epsilon gives stronger privacy, but the counts become less accurate. At an epsilon of zero point five, the average absolute error is two volunteers per region.
 -->
 
 ---

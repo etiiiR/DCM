@@ -1,0 +1,18 @@
+%% Here you add your references
+
+@manual{nvidia_cuda_best_practices,
+  author       = {{NVIDIA Corporation}},
+  title        = {CUDA C++ Best Practices Guide},
+  organization = {NVIDIA Corporation},
+  year         = {2026}
+}
+
+@article{williams2009roofline,
+  author  = {Samuel Williams and Andrew Waterman and David Patterson},
+  title   = {Roofline: An Insightful Visual Performance Model for Multicore Architectures},
+  journal = {Communications of the ACM},
+  volume  = {52},
+  number  = {4},
+  pages   = {65--76},
+  year    = {2009}
+}

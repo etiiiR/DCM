@@ -27,6 +27,8 @@ title: From observations to predictions
 </div>
 
 <!--
+**0:15–0:55** · 40 sec · Part 1 of 10
+
 Hi everyone. The New York Times reported that this November was just over two degrees Celsius warmer globally than a typical November in the late nineteenth century.
 
 The Economist predicts that 2027 could be the hottest year on record.

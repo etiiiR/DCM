@@ -8,6 +8,7 @@ class: dcm-cover
 colorSchema: light
 highlighter: shiki
 transition: fade
+duration: 10min
 mdc: true
 ---
 
@@ -44,7 +45,7 @@ mdc: true
 </figure>
 
 <!--
-Opening · ~20 sec.
+**0:00–0:15** · 15 sec · Part 1 of 10
 
 CPDN pools computing time donated by volunteers. Researchers run many versions of a climate experiment, called an ensemble, to estimate how likely events such as heatwaves are under different climate conditions.
 
@@ -78,6 +79,10 @@ class: dcm-light dcm-figure
     </div>
 </div>
 
+<!--
+**0:55–1:30** · 35 sec · Part 2 of 10
+-->
+
 ---
 class: dcm-light dcm-figure
 ---
@@ -107,6 +112,10 @@ $$
 
 </div>
 </div>
+
+<!--
+**1:30–2:05** · 35 sec · Part 2 of 10
+-->
 
 ---
 class: dcm-light dcm-figure
@@ -155,6 +164,10 @@ But for distributed simulation, the state from a single node is not enough; we n
 }
 </style>
 
+<!--
+**2:05–2:35** · 30 sec · Part 3 of 10
+-->
+
 ---
 class: dcm-light cpdn-comparison dcm-figure
 ---
@@ -176,6 +189,10 @@ In CPDN, instead of distributing a single simulation across multiple volunteer c
 | Recovery | Distributed snapshot | Local checkpointing |
 | Failure impact | Effect entire simulation | Failure isolation |
 
+<!--
+**2:35–3:10** · 35 sec · Part 3 of 10
+-->
+
 ---
 class: dcm-light dcm-figure output-scaling
 ---
@@ -193,7 +210,7 @@ An **ensemble** is a set of runs with different starting conditions or model set
 In this example, 1,000 runs at 280 GB each produce **280 TB** of uncompressed output.
 
 <!--
-1:00
+**3:10–4:05** · 55 sec · Part 4 of 10
 
 Start with a single day. We have 10,000 cells, 40 bytes per cell and 24 snapshots. That gives 9.6 million bytes. The model may update much more often than we save its output.
 
@@ -225,7 +242,7 @@ Processing results on the volunteer’s PC cuts the amount sent over the network
 **Weather@Home** runs the global and regional models for one model year per job. The PC sends the final state back to CPDN to start the next year’s job. Ensemble members can run in parallel. [§§4.3–4.4](https://doi.org/10.1002/qj.2455)
 
 <!--
-1:10
+**4:05–5:15** · 1 min 10 sec · Part 5 of 10
 
 The previous slide was a calculation. These numbers come from a separate CPDN experiment. BOINC fetched the job, and the model ran on a volunteer’s computer. Processing the data there reduced the upload to about 2% of the original volume.
 
@@ -264,7 +281,7 @@ One way to apply **atomicity** is to mark a result complete only after all its f
 [Client–server 4.1-5](https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view) · [Atomicity 4.2‑5, 4.2‑6](https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view) · [Replication 4.3-5](https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view) · [CPDN archive](https://doi.org/10.5194/adgeo-8-49-2006)
 
 <!--
-1:20
+**5:15–6:30** · 1 min 15 sec · Part 6 of 10
 
 Suppose we need the temperature output for run A. The catalogue tells us which server has it and which model settings produced it. That link lets us trace the result back to the experiment.
 
@@ -298,7 +315,7 @@ class: dcm-light dcm-figure
 [CPDN Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies) · [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
 
 <!--
-0:35
+**6:30–7:05** · 35 sec · Part 7 of 10
 
 CPDN may display a chosen name, contribution history and hardware details. It keeps the registration email and the computer’s network address off the public website.
 
@@ -327,7 +344,7 @@ Researchers need to trace each result to its model settings. CPDN can keep volun
 *Illustrative data minimisation design.* [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
 
 <!--
-0:35
+**7:05–7:40** · 35 sec · Part 7 of 10
 
 Suppose we want to check a heatwave in run A. We need the model version, the starting conditions and the temperature files. The volunteer’s email would tell us nothing about that heatwave.
 
@@ -355,7 +372,7 @@ class: dcm-light dcm-figure
 **Proposed improvement** · Add calibrated noise to limit what the published counts reveal about any one volunteer. [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
 
 <!--
-0:35
+**7:40–8:20** · 40 sec · Part 8 of 10
 
 Suppose a small region’s published count goes from zero to one. Someone who knows who might have joined could infer that person’s participation. Differential privacy is a proposed improvement for this kind of release. With one region per volunteer, adding or removing one person changes the histogram by at most one count. At epsilon zero point five, the Laplace mechanism introduces a mean absolute error of two volunteers per region. The guarantee applies to the released counts. Public profiles require separate protections.
 -->
@@ -385,6 +402,10 @@ class: dcm-light dcm-figure dcm-template
 
 https://climateprediction.net/resources-for-schools/models-used-in-cpdn
 
+<!--
+**8:20–8:55** · 35 sec · Part 9 of 10
+-->
+
 ---
 class: dcm-light dcm-figure dcm-template flex flex-col
 ---
@@ -406,6 +427,10 @@ Grusdt et al. (2026). On combining climate models into weighted ensembles 10.519
 
 </div>
 
+<!--
+**8:55–9:30** · 35 sec · Part 10 of 10
+-->
+
 ---
 class: dcm-light dcm-figure dcm-template flex flex-col
 ---
@@ -423,6 +448,10 @@ class: dcm-light dcm-figure dcm-template flex flex-col
 - Simulation resolutions hits a wall on consumer hardware
 
 </div>
+
+<!--
+**9:30–10:00** · 30 sec · Part 10 of 10
+-->
 
 ---
 class: dcm-light dcm-figure conclusion

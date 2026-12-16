@@ -177,25 +177,35 @@ In CPDN, instead of distributing a single simulation across multiple volunteer c
 | Failure impact | Effect entire simulation | Failure isolation |
 
 ---
-class: dcm-light dcm-figure
+class: dcm-light dcm-figure output-scaling
 ---
 
 # Scaling simulation output
 
 ## Data · 1/3
 
-An **ensemble** is a set of simulations with different starting conditions or model settings. Researchers can compare ensembles to estimate how often heatwaves occur in different climates.
+A 100 × 100 grid produces **9.6 MB per day** when we save five 8-byte values per cell every hour.<br>
+Each row builds on the one above it by changing a single setting.
 
 ![Log-scale dot plot of cumulative model configurations. Output rises from 9.6 MB on a 100 by 100 grid for one day to 38.4 MB at 200 by 200, 269 MB after seven days, 14 GB after a year, 280 GB with 20 vertical levels, and 280 TB with 1,000 runs.](./figures/data-output-scaling.png)
 
-*Illustrative calculation. Each row builds on the previous setup and saves five 64-bit values per cell every model hour.*
+An **ensemble** is a set of runs with different starting conditions or model settings.<br>
+In this example, 1,000 runs at 280 GB each produce **280 TB** of uncompressed output.
 
 <!--
 1:00
 
-The numerical time step determines when the model updates its state. The output sampling interval determines which states we retain for analysis. Here, we store five field values per grid cell once per simulated hour, using eight bytes per value. The volume scales with the number of grid cells, retained snapshots and ensemble members.
+Start with a single day. We have 10,000 cells, 40 bytes per cell and 24 snapshots. That gives 9.6 million bytes. The model may update much more often than we save its output.
 
-Each row changes one parameter from the preceding configuration. Doubling resolution along both horizontal axes quadruples the daily output. Extending the finer grid to a year yields about fourteen gigabytes, and adding twenty vertical levels brings it to about two hundred and eighty gigabytes per run. A thousand runs reach roughly two hundred and eighty terabytes before compression. The logarithmic axis makes these scales comparable.
+Doubling the number of cells along each horizontal axis gives four times the output. At that resolution a year takes about 14 GB. With 20 vertical levels, the same year takes about 280 GB. The horizontal axis is logarithmic.
+
+We can now ask how often a heatwave occurs across different runs. CPDN distributes the runs among volunteers. If each PC kept and sent every field, how much data would have to cross the network?
+
+**Sources**
+
+- Illustrative calculation, separate from CPDN measurements. Decimal bytes = grid width × grid height × levels × 5 × 8 × hours × runs. Assume 365 days per year, hourly output, no compression and no file overhead.
+- The six totals before rounding are 9.6 MB, 38.4 MB, 268.8 MB, 14.016 GB, 280.32 GB and 280.32 TB.
+- CPDN, Climate Ensembles. https://climateprediction.net/resources-for-schools/climate-ensembles
 -->
 
 ---
@@ -217,17 +227,24 @@ Processing results on the volunteer’s PC cuts the amount sent over the network
 <!--
 1:10
 
-In Weather@Home, a BOINC work unit runs both the global and regional models on one volunteer PC for one model year. The global model supplies boundary data to the regional model on that PC, with no grid exchange between volunteers during the job. The host returns results and the final model state to the server, which uses that state to initialise the next year's job. Parallel across ensemble members, sequential across years within each member.
+The previous slide was a calculation. These numbers come from a separate CPDN experiment. BOINC fetched the job, and the model ran on a volunteer’s computer. Processing the data there reduced the upload to about 2% of the original volume.
 
-The chart shows a separate CPDN configuration documented in 2006. Local post-processing reduced about six hundred megabytes of model output to about twelve megabytes to upload, a fiftyfold reduction. The choice of diagnostics determines what researchers can recover later, such as the hour of a temperature extreme.
+Suppose we want to know how many hours exceeded 35 °C. A daily average loses that detail. The PC could count those hours locally and return the count. This is an example of what researchers might request.
 
-The archive can still reach terabyte scale. One HadAM4 ensemble in the CEDA catalogue spans about eight thousand four hundred files and two terabytes.
+In the later weather@home study, a PC ran the global and regional models together for one model year. It returned the final model state so the next job could continue that run. Different ensemble members could progress independently.
 
-[Weather@Home, §§4.3–4.4](https://doi.org/10.1002/qj.2455) · [CEDA HadAM4 archive](https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/)
+Even selected results add up. One later CPDN dataset in the CEDA archive contains roughly 8,400 files totalling 2 TB. How do researchers find a specific run?
+
+**Sources**
+
+- Massey et al. (2006), Data access and analysis with distributed federated data servers in climateprediction.net, sections 2.2 and 3. https://doi.org/10.5194/adgeo-8-49-2006
+- Upload reduction ≈ 1 − 12/600 = 98%. This compares output sizes for one configuration.
+- Massey et al. (2015), weather@home, sections 4.3–4.4. https://doi.org/10.1002/qj.2455
+- Lizana et al. (2023), HadAM4 ensemble, CEDA. https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/
 -->
 
 ---
-class: dcm-light dcm-figure
+class: dcm-light dcm-figure archive-layout
 ---
 
 # Distributed data management in FDS
@@ -236,7 +253,11 @@ class: dcm-light dcm-figure
 
 CPDN’s central catalogue tells researchers which servers hold the files for each simulation.
 
-![Two archive layouts. Partitioning stores A on server 1 and B on server 2. Replication stores both A and B on each server.](./figures/archive-partitioning-replication.png)
+| Storage layout | Partitioning only (2006) | With replication (example) |
+| :--- | :---: | :---: |
+| Server 1 | Run A | Runs A and B |
+| Server 2 | Run B | Runs A and B |
+| If Server 1 fails | Only run B is available | Both runs remain available |
 
 One way to apply **atomicity** is to mark a result complete only after all its files pass validation.
 
@@ -245,11 +266,98 @@ One way to apply **atomicity** is to mark a result complete only after all its f
 <!--
 1:20
 
-The Self-Organization lecture introduces the client–server architecture used here. In the 2006 design, a central metadata catalogue indexed run parameters and file locations across independently operated data servers. Researchers could query the catalogue by parameter value and retrieve the corresponding output. Linking the output to its run configuration establishes provenance.
+Suppose we need the temperature output for run A. The catalogue tells us which server has it and which model settings produced it. That link lets us trace the result back to the experiment.
 
-Transaction atomicity gives us a useful publication requirement. Suppose a complete run consists of four files. Uploads can arrive independently, and the catalogue should expose the run as complete only after all four files are validated against their run metadata. The requirement concerns the visibility of the result to readers.
+In this simplified version of the 2006 layout, each server holds a different run. If Server 1 goes offline, we can still fetch B. The catalogue can locate A, but it cannot supply the missing file.
 
-Finally, the documented architecture partitioned one copy of the dataset across servers. Replication would store additional copies and improve availability during a server outage. Ensemble members have distinct configurations, so they provide separate observations of the model's response to parameter choices.
+The right column adds a second copy of each run. Both remain accessible if one server fails, at twice the storage cost in this example. Two copies of A still count as one simulation.
+
+Now suppose A has four files. The server can receive them separately, validate all four and commit their catalogue links together. If the transaction fails, it commits none. This is a proposed use of atomicity. It applies to catalogue entries, independently of the file transfers.
+
+**Sources**
+
+- Massey et al. (2006), Data access and analysis with distributed federated data servers in climateprediction.net, sections 2.2 and 3. https://doi.org/10.5194/adgeo-8-49-2006
+- The 2006 paper describes distributed storage and a central metadata database. The two-server example simplifies that design. Full replication and atomic publication are teaching examples.
+- H. Schuldt, FDS 4.1, slide 5, client–server architecture. https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view
+- H. Schuldt, FDS 4.2, slides 5–6, transaction atomicity. https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view
+- H. Schuldt, FDS 4.3, replication and availability. https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view
+-->
+
+---
+class: dcm-light dcm-figure
+---
+
+# Who can see volunteer metadata?
+
+## Privacy · 1/3
+
+**Pseudonymity** · Volunteers can use an alias on their public profile. Reusing that alias on a profile that identifies them can expose their CPDN contribution history.
+
+![Three observers have different views. A public profile may show a chosen name, contribution summary and hardware details. The project operator has account information. A network observer may see connection endpoints and timing.](./figures/privacy-volunteer-visibility.png)
+
+[CPDN Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies) · [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
+
+<!--
+0:35
+
+CPDN may display a chosen name, contribution history and hardware details. It keeps the registration email and the computer’s network address off the public website.
+
+Imagine a volunteer called Ridge42. A personal site that shows both Ridge42 and a real name could link the two profiles. The observer in the third column has a different view. Someone on the network path may infer participation from traffic patterns, without seeing the account.
+
+**Sources**
+
+- CPDN, Rules and Policies, “Privacy policy”, “Information about your computer” and “Your email address”. https://climateprediction.net/volunteer-your-computer/rules-and-policies
+- Massey et al. (2006), Data access and analysis with distributed federated data servers in climateprediction.net, sections 2.2 and 3. https://doi.org/10.5194/adgeo-8-49-2006
+- I. Wagner, FDS 6.1, Introduction to privacy, pseudonymity and unlinkability. https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view
+- Network visibility is an illustrative threat model. What an observer can infer depends on their position and the network configuration.
+-->
+
+---
+class: dcm-light dcm-figure
+---
+
+# Separate research output from account data
+
+## Privacy · 2/3
+
+Researchers need to trace each result to its model settings. CPDN can keep volunteer account details in a restricted record.
+
+![Data minimisation example. A public scientific catalogue holds run IDs, model versions and outputs. Restricted participation services hold account details, host capabilities and credit records. Access to the mapping between runs and accounts is restricted.](./figures/privacy-data-minimisation.png)
+
+*Illustrative data minimisation design.* [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
+
+<!--
+0:35
+
+Suppose we want to check a heatwave in run A. We need the model version, the starting conditions and the temperature files. The volunteer’s email would tell us nothing about that heatwave.
+
+The service that awards credit still needs a private link between the job and the account. Use a separate research ID and restrict access to the mapping. If a public task page exposes the same identifier, someone could join the records again.
+
+**Sources**
+
+- I. Wagner, FDS 6.1, Introduction to privacy, pseudonymity and unlinkability. https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view
+- CPDN, Rules and Policies, “Privacy policy”, “Information about your computer” and “Your email address”. https://climateprediction.net/volunteer-your-computer/rules-and-policies
+- This example proposes a separation of access rights. It does not describe CPDN’s internal database schema.
+-->
+
+---
+class: dcm-light dcm-figure
+---
+
+# Differential privacy as an improvement
+
+## Privacy · 3/3
+
+**Potential weakness** · If CPDN published exact counts by region, a change from zero to one in a small region could reveal who joined to someone with local knowledge.
+
+![Theoretical Laplace error for regional volunteer counts. Privacy parameters 0.25, 0.5, 1 and 2 yield mean absolute errors of 4, 2, 1 and 0.5 volunteers per region respectively.](./figures/privacy-laplace-error.png)
+
+**Proposed improvement** · Add calibrated noise to limit what the published counts reveal about any one volunteer. [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
+
+<!--
+0:35
+
+Suppose a small region’s published count goes from zero to one. Someone who knows who might have joined could infer that person’s participation. Differential privacy is a proposed improvement for this kind of release. With one region per volunteer, adding or removing one person changes the histogram by at most one count. At epsilon zero point five, the Laplace mechanism introduces a mean absolute error of two volunteers per region. The guarantee applies to the released counts. Public profiles require separate protections.
 -->
 
 ---
@@ -293,8 +401,8 @@ class: dcm-light dcm-figure dcm-template flex flex-col
   - Weighting: each run gets weighted according to its historical accuarcy
   - Interpolating: estimate the result of parameter combination that were not simulated
   - Comparison: use independent models to prevent structural overconfidence
-  
-Grusdt et al. (2026). On combining climate models into weighted ensembles 10.5194/esd-17-1589-2026. 
+
+Grusdt et al. (2026). On combining climate models into weighted ensembles 10.5194/esd-17-1589-2026.
 
 </div>
 
@@ -315,62 +423,12 @@ class: dcm-light dcm-figure dcm-template flex flex-col
 - Simulation resolutions hits a wall on consumer hardware
 
 </div>
----
-class: dcm-light dcm-figure
----
-
-# Who can see volunteer metadata?
-
-## Privacy · 1/3
-
-**Pseudonymity** · Volunteers can use an alias on their public profile. Reusing that alias on a profile that identifies them can expose their CPDN contribution history.
-
-![Three observers have different views. A public profile may show a chosen name, contribution summary and hardware details. The project operator has account information. A network observer may see connection endpoints and timing.](./figures/privacy-volunteer-visibility.png)
-
-[CPDN Rules and Policies](https://climateprediction.net/volunteer-your-computer/rules-and-policies) · [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
-
-<!--
-0:35
-
-CPDN lets volunteers choose a public account name, so they can participate under a pseudonym. The public profile may show contributions under that name. The project operator can still link the account to its registration email. A public observer could identify a volunteer who reuses the same pseudonym on a profile that shows their real name. A network observer may infer participation from connection endpoints or timing.
--->
 
 ---
-class: dcm-light dcm-figure
+class: dcm-light dcm-figure conclusion
+disabled: true
 ---
 
-# Separate research output from account data
+# Conclusion
 
-## Privacy · 2/3
-
-Researchers need to trace each result to its model settings. CPDN can keep volunteer account details in a restricted record.
-
-![Data minimisation example. A public scientific catalogue holds run IDs, model versions and outputs. Restricted participation services hold account details, host capabilities and credit records. Access to the mapping between runs and accounts is restricted.](./figures/privacy-data-minimisation.png)
-
-*Illustrative data minimisation design.* [FDS 6.1 Privacy](https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view)
-
-<!--
-0:35
-
-The scientific catalogue needs the run identifier, model version and output metadata. Scheduling and credit may need to associate that run with a host or account. Keeping the mapping within participation services preserves scientific provenance and limits what a public observer can link. CPDN also signs executables, which authenticates the distributed code. Runtime permissions determine what that code can access on a volunteer's device.
--->
-
----
-class: dcm-light dcm-figure
----
-
-# Differential privacy as an improvement
-
-## Privacy · 3/3
-
-**Potential weakness** · If CPDN published exact counts by region, a change from zero to one in a small region could reveal who joined to someone with local knowledge.
-
-![Theoretical Laplace error for regional volunteer counts. Privacy parameters 0.25, 0.5, 1 and 2 yield mean absolute errors of 4, 2, 1 and 0.5 volunteers per region respectively.](./figures/privacy-laplace-error.png)
-
-**Proposed improvement** · Add calibrated noise to limit what the published counts reveal about any one volunteer. [FDS 6.2b Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view)
-
-<!--
-0:35
-
-Suppose a small region’s published count goes from zero to one. Someone who knows who might have joined could infer that person’s participation. Differential privacy is a proposed improvement for this kind of release. With one region per volunteer, adding or removing one person changes the histogram by at most one count. At epsilon zero point five, the Laplace mechanism introduces a mean absolute error of two volunteers per region. The guarantee applies to the released counts. Public profiles require separate protections.
--->
+<img src="./figures/basel-skyline.png" alt="Basel skyline along the Rhine" />

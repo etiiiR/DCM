@@ -322,11 +322,11 @@ class: dcm-light dcm-figure
 <!--
 **6:30–7:05** · 35 sec · Part 7 of 10
 
-So far, we’ve talked about simulation data. What can people learn about the volunteers?
+What can people learn about volunteers? According to CPDN’s privacy policy, the website can show my chosen name, contributions and hardware details. CPDN knows my email address but keeps it and my computer’s network address off the public site.
 
-A public profile might show a username and contribution history. The project operator also knows the registration email. Someone observing network traffic might infer that a person participates.
+Someone observing network traffic might still infer that I participate.
 
-This is where pseudonymity has limits. If I use the same username on CPDN and a personal website that shows my real name, someone could link the two profiles.
+And pseudonymity has limits. If I reuse my username on a personal website, someone could link both profiles.
 
 **Sources**
 
@@ -353,17 +353,18 @@ Researchers need to trace each result to its model settings. CPDN can keep volun
 <!--
 **7:05–7:40** · 35 sec · Part 7 of 10
 
-Suppose we want to check a heatwave in run A. We need the model settings and temperature files. We don’t need the volunteer’s email address.
+CPDN’s public code shows one example of access control. Its OpenIFS file service checks who’s signed in and whether they’re authorised to upload files.
 
-That’s the idea behind data minimisation. We could give researchers a separate run ID and keep the link to the volunteer’s account private.
+Here we propose data minimisation. To study a heatwave, researchers need the temperature files and model settings. Why give them the volunteer’s email?
 
-CPDN could still award credit. Restricting that link would improve unlinkability by making it harder for outsiders to connect a result to a person.
+A separate research ID could improve unlinkability. Only the credit service would need the link between that ID and the volunteer’s account.
 
 **Sources**
 
 - I. Wagner, FDS 6.1, Introduction to privacy, pseudonymity and unlinkability. https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view
 - CPDN, Rules and Policies, “Privacy policy”, “Information about your computer” and “Your email address”. https://climateprediction.net/volunteer-your-computer/rules-and-policies
-- This example proposes a separation of access rights. It does not describe CPDN’s internal database schema.
+- CPDN, [OpenIFS file service and approved uploaders](https://github.com/CPDN-git/oifs_ancil_repo_scripts#readme) and [upload handler](https://github.com/CPDN-git/oifs_ancil_repo_scripts/blob/master/oifs_upload_handler.php).
+- The separate research ID and restricted mapping are a proposed design. CPDN’s public upload code does not establish how its volunteer database is structured.
 -->
 
 ---
@@ -383,11 +384,16 @@ class: dcm-light dcm-figure
 <!--
 **7:40–8:20** · 40 sec · Part 8 of 10
 
-Even a simple count can reveal personal information. Imagine a small region where the number of volunteers rises from zero to one. A neighbour who knew someone was considering joining might guess who signed up.
+CPDN’s dashboard code counts successful simulations by batch. We found no evidence of differential privacy in the public code we reviewed.
 
-Differential privacy could reduce that risk by adding carefully calibrated random noise to the counts.
+Where might it help? Suppose CPDN published regional volunteer counts. A rise from zero to one could reveal who joined in a small community.
 
-Look at the graph. A smaller epsilon gives stronger privacy, but the counts become less accurate. At an epsilon of zero point five, the average absolute error is two volunteers per region.
+We could add calibrated random noise to those counts. On this graph, smaller epsilon means stronger privacy and more error. At zero point five, the counts are off by two volunteers per region on average.
+
+**Sources**
+
+- CPDN, [OpenIFS batch statistics](https://github.com/CPDN-git/oifs_webpages/blob/master/oifs_batch_runtime.py#L110-L115). The code counts successful results by batch. Regional volunteer counts are a hypothetical example.
+- I. Wagner, [FDS 6.2b, Differential Privacy](https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view). The graph assumes one region per volunteer and Laplace noise with sensitivity one.
 -->
 
 ---

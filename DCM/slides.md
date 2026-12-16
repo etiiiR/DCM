@@ -51,70 +51,9 @@ CPDN pools computing time donated by volunteers. Researchers run many versions o
 [About CPDN](https://climateprediction.net/) · [Climate ensembles](https://climateprediction.net/resources-for-schools/climate-ensembles)
 -->
 
-[//]: # (---)
-
-[//]: # (class: dcm-light dcm-figure dcm-template)
-
-[//]: # (---)
-
-[//]: # ()
-[//]: # (# What information must be exchanged?)
-
-[//]: # ()
-[//]: # (## Communication · 1/3)
-
-[//]: # ()
-[//]: # (*Add one sentence identifying the model inputs, outputs or dependencies.*)
-
-[//]: # ()
-[//]: # (> Add a diagram showing who sends what to whom.)
-
-[//]: # ()
-[//]: # (*Add the source or FDS lecture reference.*)
-
-[//]: # ()
-[//]: # (---)
-
-[//]: # (class: dcm-light dcm-figure dcm-template)
-
-[//]: # (---)
-
-[//]: # ()
-[//]: # (# How a BOINC job moves through CPDN)
-
-[//]: # ()
-[//]: # (## Communication · 2/3)
-
-[//]: # ()
-[//]: # (*Add one sentence about the exchange between the volunteer host and the project server.*)
-
-[//]: # ()
-[//]: # (> Add a sequence diagram for job assignment, execution and upload.)
-
-[//]: # ()
-[//]: # (*Add the source or FDS lecture reference.*)
-
-[//]: # ()
-[//]: # (---)
-
-[//]: # (class: dcm-light dcm-figure dcm-template)
-
-[//]: # (---)
-
-[//]: # ()
-[//]: # (# Communication between model years)
-
-[//]: # ()
-[//]: # (## Communication · 3/3)
-
-[//]: # ()
-[//]: # (*Add the main takeaway about the Weather@Home handoff.*)
-
-[//]: # ()
-[//]: # (> Add a diagram showing how the state at the end of one year starts the next job.)
-
-[//]: # ()
-[//]: # (*Add the source or FDS lecture reference.*)
+---
+src: ./cpdn-opening.md
+---
 
 ---
 class: dcm-light dcm-figure

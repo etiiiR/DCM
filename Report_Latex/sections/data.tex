@@ -1,20 +1,40 @@
-\section{Data}\label{sec:data}
-\begin{itemize}
-  \item Suppose we save five 8-byte values per cell every hour. A
-    \(100 \times 100\) grid gives us 9.6~MB a day. With a \(200 \times 200\)
-    grid and 20 vertical levels, 1,000 runs of 365 days each would produce
-    about 280~TB before compression.
-  \item In an early CPDN experiment, each volunteer's computer processed
-    about 600~MB locally and uploaded just 12~MB, a 98\% reduction~\cite{archive,boinc-flow}.
-    For our example, saving only daily averages would hide how many hours
-    the temperature stayed above \(35\,^{\circ}\mathrm{C}\).
-  \item In 2006, researchers could look up a run's settings and file locations
-    in a central catalogue even though several institutions stored the files.
-    A later HadAM4 dataset alone spans about 8,400 files and 2~TB~\cite{archive,ceda}.
-  \item Suppose only three of a run's four files arrive. The catalogue could
-    wait until all four pass validation and publish their links in a single
-    transaction. This would make publication \emph{atomic}~\cite{fds-data}.
-  \item Replicating a file on another server keeps it accessible if the
-    first server fails. Replicating a BOINC job lets us check whether two
-    computers get the same result~\cite{fds-data,boinc-replication}.
-\end{itemize}
+\section{Managing simulation data}\label{sec:data}
+
+The interval at which a model saves output can be much longer than its time
+step. Suppose we record five values of eight bytes each per cell every
+hour. For one \(100\times100\) layer, a day of output occupies
+\[
+  100 \times 100 \times 5 \times 8 \times 24
+  = 9{,}600{,}000 \text{ bytes} = 9.6 \text{ MB}.
+\]
+With a \(200\times200\) grid, 20 levels and 365 days, the same
+sampling scheme produces about 280~GB per run, or 280~TB for 1,000 runs
+before compression.
+
+Processing the data where they are generated can save much of that network
+traffic. In a CPDN configuration documented in 2006, each computer reduced
+about 600~MB of model output to 12~MB for upload, a reduction of
+98\%~\cite{archive}. The choice of what to keep has scientific consequences.
+Suppose we want to know how many hours in a simulated day exceeded
+\(35\,^{\circ}\mathrm{C}\). The daily mean alone cannot tell us. The
+volunteer's computer could count those hours before discarding the hourly
+readings and send back just the count. We could then answer the original
+question, but we could no longer repeat the calculation for a different
+threshold.
+
+In the 2006 design, a central catalogue linked run parameters to files
+held by several institutions~\cite{archive}. Suppose one server holds run~A
+and a second holds run~B. This partitions the storage load, but if the
+first server fails, only run~B remains available. Storing both runs on
+each server would preserve access during either outage at twice the storage
+cost~\cite{fds-data}. BOINC can also repeat a calculation on different
+computers to check whether their results agree~\cite{boinc-replication}.
+These copies still represent a single ensemble member.
+
+Even after processing, a single HadAM4 dataset in the Centre for
+Environmental Data Analysis catalogue contains about 8,400 files totalling
+2~TB~\cite{ceda}. A catalogue also needs to distinguish a complete run
+from a partial upload. If run~A produces four files, they may arrive
+separately. Once all four pass validation, the catalogue could publish
+their links in a single transaction. This makes publication atomic.
+Researchers see either all four links or none of them~\cite{fds-data}.

@@ -1,20 +1,31 @@
-\section{Communication}\label{sec:communication}
-\begin{itemize}
-  \item Imagine wind carrying warm air from one part of the grid into another.
-    If two computers share the calculation, they need to exchange values
-    along their common boundary. This \emph{halo exchange} can use the
-    Message Passing Interface (MPI)~\cite{mpi,ifs}.
-  \item While the message travels, each computer can work on interior cells.
-    Updates that need the neighbour's values must wait. As we split the grid
-    into smaller pieces, more cells lie along an edge and less work can
-    overlap with communication~\cite{ifs,lamport}.
-  \item A slow reply can look like a crash. To restart a shared simulation,
-    the computers need a consistent set of saved states. A volunteer who
-    switches off a laptop can resume a CPDN job from its last local
-    checkpoint~\cite{snapshot,cpdn-faq}.
-  \item CPDN sends jobs to volunteers through the Berkeley Open Infrastructure
-    for Network Computing (BOINC)~\cite{boinc-flow}. In Weather@Home, the
-    global model supplies boundary values to a regional model on the same
-    laptop. The laptop sends back the final state so the next model year
-    can begin~\cite[Secs.~4.2--4.4]{weatherhome}.
-\end{itemize}
+\section{Communication between computers}\label{sec:communication}
+
+Consider warm air moving across a boundary between two parts of a model
+grid. To calculate the next temperature in a cell near that boundary, a
+process may need the wind and temperature in cells assigned to its neighbour.
+Processes can use the Message Passing Interface (MPI) to exchange copies of
+these values. The strip of neighbouring cells held locally is called a
+\emph{halo}~\cite{mpi,ifs}.
+
+The exchange imposes a causal order. The neighbour must send the values
+before the process receives them, and the process must receive them before
+it can complete the dependent update~\cite{lamport}. In the meantime it can
+work on interior cells. Dividing a fixed grid into smaller pieces leaves
+fewer interior cells per boundary cell, so a larger share of the time may
+go into waiting for messages.
+
+CPDN assigns an entire simulation job to one computer, so volunteers
+can work independently without exchanging halos over the internet.
+They run the Berkeley Open Infrastructure for Network Computing (BOINC)
+client to fetch jobs and upload results~\cite{boinc-flow}. In the Weather@Home
+workflow described by Massey et al., the global model supplies boundary
+conditions to a regional model on the same computer. Each job covers one
+model year. The client returns the final state so the server can prepare
+the following year's job~\cite[Secs.~4.2--4.4]{weatherhome}.
+
+A slow connection and a failed computer can both cause a timeout. In a
+tightly coupled simulation, recovery requires a consistent state across
+the participating processes~\cite{snapshot}. A volunteer who shuts down a
+laptop can resume a job from its most recent local checkpoint, a saved
+copy of the state needed to continue~\cite{cpdn-faq}. Other ensemble
+members can keep running during the interruption.

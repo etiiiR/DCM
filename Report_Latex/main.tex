@@ -1,5 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[british]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
 
 \usepackage{geometry}
  \geometry{
@@ -40,9 +44,6 @@
 \usepackage{svg}  % to use .svg
 \usepackage{tikz}
 
-%% for flexible list items
-\usepackage{enumitem}
-
 %% math
 \usepackage{amsmath}
 \usepackage{amsthm}
@@ -67,7 +68,7 @@
 
 %% clever referencing and citing rule
 \usepackage{cleveref}
-\usepackage[sort, numbers]{natbib}
+\usepackage[sort&compress, numbers]{natbib}
 \usepackage{appendix}
 
 %% new setting for \paragraph
@@ -86,21 +87,45 @@
 \usepackage{algpseudocode}
 \usepackage{subcaption}
 
+\hypersetup{
+  pdftitle={Distributed Climate Modelling: Volunteer Computing at Climateprediction.net},
+  pdfauthor={Shengxuan Qie, Etienne Roulet and Linus Petrucci},
+  pdfsubject={Foundations of Distributed Systems, University of Basel, Fall 2026}
+}
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+
 \title{Distributed Climate Modelling\\[0.4em]
   \large Volunteer computing at Climateprediction.net}
-
-\author{\\ \\
-Mini-Seminar Report Outline\\
-Foundations of Distributed Systems, Fall Semester 2026 \\ \\ \\ \\
-University of Basel \\
-Faculty of Science \\
-Department of Mathematics and Computer Science \\ \\ \\ \\
-Shengxuan Qie \\ Etienne Roulet \\ Linus Petrucci}
-\date{December 2026 \vfill \includegraphics{resources/logo.jpg}}
+\author{Mini-Seminar Report\\
+  Foundations of Distributed Systems, Fall Semester 2026\\[3em]
+  University of Basel\\
+  Faculty of Science\\
+  Department of Mathematics and Computer Science\\[3em]
+  Shengxuan Qie\\ Etienne Roulet\\ Linus Petrucci}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 \thispagestyle{empty}
+
+\vfill
+\begin{center}
+  \begin{minipage}{0.86\textwidth}
+    \small
+    \textbf{Use of generative AI}\par\smallskip
+    On 8 and 17 December 2026, we used \href{https://openai.com/codex/}{OpenAI Codex}
+    with the GPT-6 large language model to research the topic in depth,
+    find relevant literature and check claims in our slides against the
+    sources. We also used it to prepare a working draft from our seminar
+    materials, proofread the text and improve the clarity of our explanations.
+  \end{minipage}
+\end{center}
+\vfill
+\begin{center}
+  \includegraphics{resources/logo.jpg}
+\end{center}
 
 \clearpage
 \pagestyle{plain}
@@ -108,15 +133,16 @@ Shengxuan Qie \\ Etienne Roulet \\ Linus Petrucci}
 
 \input{sections/intro}
 \input{sections/communication}
+\newpage
+\input{sections/computation}
 \input{sections/data}
 \newpage
 \input{sections/privacy}
-\input{sections/computation}
 \input{sections/conclusion}
 
 \newpage
 \renewcommand{\bibfont}{\small}
-\setlength{\bibsep}{4pt}
+\setlength{\bibsep}{2.5pt}
 \bibliographystyle{ieeetr}
 \bibliography{references}
 

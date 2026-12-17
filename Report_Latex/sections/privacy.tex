@@ -1,21 +1,37 @@
-\section{Privacy}\label{sec:privacy}
-\begin{itemize}
-  \item If we use the same name on CPDN and a university forum, classmates
-    might recognise us and see our contributions and hardware
-    details~\cite{cpdn-policy,fds-privacy}.
-  \item CPDN knows the email address behind the account. Someone observing
-    network traffic may also see when a laptop contacts a project
-    server~\cite{cpdn-policy,fds-privacy}.
-  \item CPDN digitally signs the software volunteers download. Its OpenIFS
-    file service also checks who may upload files~\cite{boinc-security,cpdn-policy,openifs-access}.
-    For our heat study, we could publish each run's settings and results
-    while keeping the link to the volunteer's account private.
-  \item The OpenIFS dashboard counts successful runs by batch~\cite{openifs-stats}.
-    What if CPDN also published volunteer counts by region? In a small
-    community, a jump from zero to one might give away who joined.
-  \item One option is \emph{differential privacy}. If each volunteer counts
-    in just one region, we can add independent Laplace noise of scale
-    \(1/\varepsilon\) to each count. At \(\varepsilon=0.5\), the counts
-    are off by two people on average. Publishing fresh counts repeatedly
-    uses up the privacy budget~\cite{fds-privacy,dp}.
-\end{itemize}
+\section{Volunteer privacy}\label{sec:privacy}
+
+Researchers studying a simulated heatwave need the temperature records
+and the model settings that produced them. They have no use for the
+volunteer's email address. CPDN does, however, need information about the computers
+available to run its jobs. Its policy explains that it collects details
+such as processor type and memory to assign work. A chosen account name,
+contributions and hardware details may appear publicly, while the
+registration email remains private to the project~\cite{cpdn-policy}.
+
+A pseudonym gives limited protection. Classmates who recognise a username
+from a university forum may be able to identify the volunteer behind a
+CPDN profile. Someone observing network traffic may also infer participation
+from the timing and destination of connections~\cite{fds-privacy}. One
+way to limit these links would be to give each simulation a research
+identifier. The public catalogue could then describe the run in full,
+while only the services that assign work or award credit could link it to
+an account.
+
+Volunteers also have to trust the software running on their machines.
+CPDN digitally signs its executables so that clients can verify their
+origin and detect changes after signing~\cite{cpdn-policy,boinc-security}.
+The project's OpenIFS file service checks whether a user has permission
+to upload files~\cite{openifs-access}. These checks protect software
+distribution and file access. Publishing statistics about participation
+raises a separate question.
+
+The OpenIFS dashboard counts successful results by batch~\cite{openifs-stats}.
+Suppose a project also released volunteer counts by region. In a small
+community, a change from zero to one could reveal who joined. If each
+volunteer contributes to exactly one region, adding or removing one person
+changes a single count by one. The project could provide
+\(\varepsilon\)-differential privacy by adding independent Laplace noise
+of scale \(1/\varepsilon\) to each count. At \(\varepsilon=0.5\), the
+mean absolute error is two volunteers per region. That error can obscure
+a small count, and repeated publications draw on a cumulative privacy
+budget~\cite{fds-privacy,dp}.

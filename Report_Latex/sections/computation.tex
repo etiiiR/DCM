@@ -1,20 +1,20 @@
-\section{Computation}\label{sec:computation}
-\begin{itemize}
-  \item In the 50~km Weather@Home setup, the global model (HadAM3P)
-    advances 15 minutes at a time. The regional model (HadRM3P) takes
-    three five-minute steps to cover the same period~\cite{models,weatherhome}.
-  \item Halving the distance between grid points in all three directions
-    gives us eight times as many cells. If we also halve the time step,
-    we need 16 times as many cell updates per day. Keeping the original
-    number of vertical levels brings that factor down to eight~\cite{scaling}.
-  \item Two volunteers can simulate different summers at the same time.
-    How many runs they finish depends on how fast their computers are,
-    how long they stay on and whether jobs fail~\cite{boinc}.
-  \item Within a single run, some calculations have to happen in sequence.
-    Amdahl's law describes how that limits the speedup we can get by adding
-    processors~\cite{amdahl}.
-  \item We could simulate summers under present and warmer conditions.
-    If we combine results from several models, we can weight them according
-    to how well they reproduce past observations and which biases they
-    share~\cite{weatherhome,weights}.
-\end{itemize}
+\section{Computation and model resolution}\label{sec:computation}
+
+Adding volunteers increases the number of simulations that can run at once.
+The number that finish each day depends on how fast the computers are, how
+often they are available and how many jobs fail~\cite{boinc}. Within a
+single simulation, each time step depends on earlier results. Amdahl's law
+captures the resulting limit on speedup. If a fraction \(s\) of a fixed
+workload must run sequentially, even perfect parallelisation of the rest
+can speed up the job by at most a factor of \(1/s\) for \(s>0\)~\cite{amdahl}.
+
+Finer grids also make each run more expensive. Halving the horizontal grid
+spacing in both directions quadruples the number of cells per level. If
+numerical stability also requires halving the time step, the model performs
+eight times as many cell updates per simulated day. Doubling the number of
+vertical levels brings the factor to sixteen~\cite{scaling}. In one
+Weather@Home configuration, the global model (HadAM3P) advances in
+15-minute steps, while the regional model (HadRM3P) uses five-minute steps
+on a grid with roughly 50~km spacing~\cite{models,weatherhome}. The regional
+model therefore takes three steps for each step of the global model.
+Both models must fit in the memory of the same volunteer computer.

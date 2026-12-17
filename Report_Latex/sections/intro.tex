@@ -1,12 +1,23 @@
 \section{Introduction}\label{sec:intro}
-\begin{itemize}
-  \item We opened the seminar with two stories about global temperatures.
-    One looked back at November 2026. The other asked whether 2027 could
-    be the warmest year on record~\cite{november,outlook}.
-  \item Climateprediction.net (CPDN) runs climate models on volunteers'
-    computers~\cite{cpdn}. Imagine using those computers to ask how often
-    Basel might see a day with six or more hours above \(35\,^{\circ}\mathrm{C}\).
-  \item A model tracks temperature, wind, pressure and humidity on a grid.
-    By running it many times with slightly different starting conditions,
-    we get a set of possible summers called an \emph{ensemble}~\cite{ensembles,weatherhome}.
-\end{itemize}
+
+In November 2026, the global mean temperature was
+\(2.05\,^{\circ}\mathrm{C}\) above the November average for 1850--1900,
+as reported by \emph{The New York Times}~\cite{november}. Could 2027 be
+the hottest year on record, as \emph{The Economist} suggested~\cite{outlook}?
+One unusually warm month cannot settle that question. A forecast for the
+year ahead has to account for the different ways the weather could unfold.
+
+Climateprediction.net (CPDN), a project based at the University of Oxford,
+uses computing time donated by volunteers to study how climate change
+affects the likelihood of events such as heatwaves~\cite{cpdn}. A climate
+model divides the atmosphere into grid
+cells and updates temperature, pressure, humidity and wind at each time
+step. Small differences in the initial state can lead to different
+weather as a simulation progresses.
+A collection of runs, called an \emph{ensemble}, lets researchers study
+how often an event occurs across those possible outcomes~\cite{ensembles,weatherhome}.
+
+How can an ordinary laptop contribute to such an experiment? Each
+volunteer can run a different member of the ensemble. This division of
+work determines when computers need to communicate, which results they
+send back and what researchers need to know about the volunteers.

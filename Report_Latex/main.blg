@@ -5,22 +5,22 @@ The style file: ieeetr.bst
 Database file #1: references.bib
 You've used 26 entries,
             1876 wiz_defined-function locations,
-            591 strings with 9154 characters,
-and the built_in function-call counts, 5283 in all, are:
-= -- 504
+            592 strings with 9179 characters,
+and the built_in function-call counts, 5289 in all, are:
+= -- 500
 > -- 198
 < -- 0
 + -- 81
 - -- 55
-* -- 301
-:= -- 736
-add.period$ -- 24
+* -- 304
+:= -- 737
+add.period$ -- 23
 call.type$ -- 26
-change.case$ -- 23
+change.case$ -- 24
 chr.to.int$ -- 0
 cite$ -- 26
 duplicate$ -- 231
-empty$ -- 576
+empty$ -- 579
 format.name$ -- 55
 if$ -- 1301
 int.to.chr$ -- 0
@@ -28,11 +28,11 @@ int.to.str$ -- 26
 missing$ -- 9
 newline$ -- 83
 num.names$ -- 26
-pop$ -- 108
+pop$ -- 109
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 223
+skip$ -- 224
 stack$ -- 0
 substring$ -- 291
 swap$ -- 85
@@ -43,4 +43,4 @@ type$ -- 0
 warning$ -- 0
 while$ -- 53
 width$ -- 28
-write$ -- 213
+write$ -- 214

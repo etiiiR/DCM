@@ -1,11 +1,22 @@
-\section{Conclusion}\label{sec:conclusion}
-\begin{itemize}
-  \item Each extra laptop can explore another possible summer. A single
-    Weather@Home job still has to fit on one computer, and the next year
-    has to wait for the previous year's results~\cite{ensembles,weatherhome}.
-  \item For Basel, we could compare the share of summers in each scenario
-    with at least one day of six or more hours above \(35\,^{\circ}\mathrm{C}\).
-    We only need the daily counts and model settings for that comparison.
-    The volunteers' names can stay private.
-\end{itemize}
-% Add points from the seminar Q&A here when the group writes the prose.
+\section{What an ensemble can tell us}\label{sec:conclusion}
+
+The number of hours above \(35\,^{\circ}\mathrm{C}\) can vary from one
+simulation to the next. For the same grid cell and time period, researchers
+can compare the distribution of daily counts under different climate
+conditions~\cite{ensembles,weatherhome}. The counts tell us how many hours
+were hot, but only the hourly readings would tell us when they occurred
+and whether they were consecutive.
+
+More independent runs reduce sampling uncertainty. They cannot correct a
+bias shared by every run. When combining results from several models,
+researchers can give more weight to models that reproduce past observations
+well and account for similarities in the errors different models
+make~\cite{weights}.
+
+Each additional laptop lets CPDN explore another possible outcome in
+parallel. The resolution of an individual simulation still depends on
+what one machine can handle. By deciding in advance which measurements
+to keep, researchers can limit how much data volunteers need to upload
+over a home connection. A separate run identifier would let researchers
+trace each result back to its model settings without needing access to
+the volunteer's account.

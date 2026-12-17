@@ -1,20 +1,31 @@
 \section{Computation and model resolution}\label{sec:computation}
 
-Adding volunteers increases the number of simulations that can run at once.
-The number that finish each day depends on how fast the computers are, how
-often they are available and how many jobs fail~\cite{boinc}. Within a
-single simulation, each time step depends on earlier results. Amdahl's law
-captures the resulting limit on speedup. If a fraction \(s\) of a fixed
-workload must run sequentially, even perfect parallelisation of the rest
-can speed up the job by at most a factor of \(1/s\) for \(s>0\)~\cite{amdahl}.
+Climate models need a lot of computation due to steep scaling. Naturally, when subdividing the atmosphere into a grid, the number of grid points scales with the number of dimension, giving an asymptotical runtime of $O(N^3)$. This is further compounded by the need for a smaller simulation timestep for finer grids, which arises because some simulated physical phenomena can skip over the smaller grid points and cause numerical instability when jumping too far in time. So, even in a perfect simulation, we get the theoretical scaling of $O(N^4)$ where $N$ is the inverse of the grid spacing. Table~\ref{tab:grid} shows examples of time step-grid spacing pairs used in CPDN climate models \cite{models}.
 
-Finer grids also make each run more expensive. Halving the horizontal grid
-spacing in both directions quadruples the number of cells per level. If
-numerical stability also requires halving the time step, the model performs
-eight times as many cell updates per simulated day. Doubling the number of
-vertical levels brings the factor to sixteen~\cite{scaling}. In one
-Weather@Home configuration, the global model (HadAM3P) advances in
-15-minute steps, while the regional model (HadRM3P) uses five-minute steps
-on a grid with roughly 50~km spacing~\cite{models,weatherhome}. The regional
-model therefore takes three steps for each step of the global model.
-Both models must fit in the memory of the same volunteer computer.
+\begin{table}[htbp]
+\centering
+\begin{tabular}{llrr}
+\textbf{Model}  & \textbf{Type}               & \textbf{Time Step} & \textbf{Grid Spacing}      \\ \hline
+HadCM3 / HadSM3 & Global Coupled / Slab Ocean & 30m - 3h           & $\sim$280 km × 295 km      \\
+HadAM3P         & Global Atmosphere-Only      & 10m - 3h           & $\sim$140 km × 150 km      \\
+HadAM4          & Global Atmosphere-Only      & 15m                & $\sim$90 km or $\sim$60 km \\
+HadRM3P         & Nested Regional Model       & 5m                 & $\sim$50 km$^2$ to 25 km$^2$
+\end{tabular}
+\caption{Grid Sizes and Time Steps used by CPDN Climate Models\cite{models}}
+\label{tab:grid}
+\end{table}
+
+Specifically, this creates a situation in which simulation resolution is constrained by the mostly consumer-grade hardware used by CPDN. The only scalable dimension left to exploit is the vast number of individual computation nodes, which is embarrassingly parallel, letting the project grow its use of resources in a linear fashion.
+
+Of course, this does not come free. As a tradeoff, we now need to do a lot of statistical post-processing to combine the results of many independent simulation results into more meaningful data. The end result of this process is then a probability density function representing the future predicted climate state with an uncertainty range.
+However, this outcome is a natural result of any climate model, as they try to simulate the chaotic system of the atmosphere, which can never be computed in a deterministic fashion.
+
+Statistical tools to combine the ensemble include removing physically implausible results, interpolation of data for missing starting parameter combinations, using independent models to prevent structural overconfidence and weighing each result according to historical accuracy.
+
+These methods, especially the weighting mechanisms, is a topic with ongoing research. B. Grusdt et al. \cite{weights} released a paper in 2026 showing that one of the traditional approaches of individual performance weighting is obsolete when combined with ensemble performance weighting.
+
+\subsection{Supercomputer Scale Simulations}
+
+The statistical combination of ensembles is such a useful tool that it is also used in climate simulations run on supercomputers. As a concrete example, MeteoSwiss uses ensambles of sizes 11 and 21\cite{icon}, combining the results as described above. They list inaccuracies in measurements and imperfect modeling as the two main reasons for choosing this method.
+
+In our opinion, the ease of scaling the models in this dimension is also a big contributor to its usefulness and widespread adoption.

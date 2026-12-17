@@ -1,19 +1,20 @@
 \section{Data}\label{sec:data}
 \begin{itemize}
-  \item On a \(100 \times 100\) grid, saving five 8-byte values per cell
-    every hour produces 9.6~MB per day. At
-    \(200 \times 200\) cells, 20 levels and 365 days, 1,000 runs produce
+  \item Suppose we save five 8-byte values per cell every hour. A
+    \(100 \times 100\) grid gives us 9.6~MB a day. With a \(200 \times 200\)
+    grid and 20 vertical levels, 1,000 runs of 365 days each would produce
     about 280~TB before compression.
-  \item In a 2006 CPDN experiment, local processing reduced 600~MB of output
-    to about 12~MB for upload (98\% less)~\cite{archive,boinc-flow}. A daily
-    mean alone cannot tell us how many hours exceeded \(35\,^{\circ}\mathrm{C}\).
-    The host could count those hours before discarding the readings.
-  \item The 2006 catalogue linked run parameters to files on several servers.
-    A later HadAM4 archive holds about 8,400 files totalling
-    2~TB~\cite{archive,ceda}.
-  \item To publish a run atomically, the catalogue could wait for all four
-    files to pass validation and publish their links in one transaction~\cite{fds-data}.
-  \item Partitioning spreads runs across servers. Replicating the files can
-    preserve access during an outage. Repeating a BOINC job can check
-    agreement between results~\cite{fds-data,boinc-replication}.
+  \item In an early CPDN experiment, each volunteer's computer processed
+    about 600~MB locally and uploaded just 12~MB, a 98\% reduction~\cite{archive,boinc-flow}.
+    For our example, saving only daily averages would hide how many hours
+    the temperature stayed above \(35\,^{\circ}\mathrm{C}\).
+  \item In 2006, researchers could look up a run's settings and file locations
+    in a central catalogue even though several institutions stored the files.
+    A later HadAM4 dataset alone spans about 8,400 files and 2~TB~\cite{archive,ceda}.
+  \item Suppose only three of a run's four files arrive. The catalogue could
+    wait until all four pass validation and publish their links in a single
+    transaction. This would make publication \emph{atomic}~\cite{fds-data}.
+  \item Replicating a file on another server keeps it accessible if the
+    first server fails. Replicating a BOINC job lets us check whether two
+    computers get the same result~\cite{fds-data,boinc-replication}.
 \end{itemize}

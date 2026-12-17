@@ -1,16 +1,20 @@
 \section{Computation}\label{sec:computation}
 \begin{itemize}
-  \item Halving grid spacing in all three dimensions
-    yields eight times as many cells. Halving the time step as well gives
-    16 times the work for the same period at fixed cost per cell update.
-    With fixed vertical resolution the factor is eight~\cite{scaling}.
-  \item In Weather@Home, the global HadAM3P model uses a 15-minute
-    time step and the regional HadRM3P model uses five minutes in the
-    50~km configuration~\cite{models,weatherhome}.
-  \item Independent ensemble members can run concurrently. Host speed,
-    availability and failed jobs affect throughput~\cite{boinc}. Within one
-    run, the serial fraction limits speedup (Amdahl's law)~\cite{amdahl}.
-  \item Estimate heat risk by comparing the fraction of runs exceeding a
-    threshold in two scenarios. When combining different models, weighting
-    can account for performance and shared biases~\cite{weatherhome,weights}.
+  \item In the 50~km Weather@Home setup, the global model (HadAM3P)
+    advances 15 minutes at a time. The regional model (HadRM3P) takes
+    three five-minute steps to cover the same period~\cite{models,weatherhome}.
+  \item Halving the distance between grid points in all three directions
+    gives us eight times as many cells. If we also halve the time step,
+    we need 16 times as many cell updates per day. Keeping the original
+    number of vertical levels brings that factor down to eight~\cite{scaling}.
+  \item Two volunteers can simulate different summers at the same time.
+    How many runs they finish depends on how fast their computers are,
+    how long they stay on and whether jobs fail~\cite{boinc}.
+  \item Within a single run, some calculations have to happen in sequence.
+    Amdahl's law describes how that limits the speedup we can get by adding
+    processors~\cite{amdahl}.
+  \item We could simulate summers under present and warmer conditions.
+    If we combine results from several models, we can weight them according
+    to how well they reproduce past observations and which biases they
+    share~\cite{weatherhome,weights}.
 \end{itemize}

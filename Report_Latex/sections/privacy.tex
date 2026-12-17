@@ -1,19 +1,21 @@
 \section{Privacy}\label{sec:privacy}
 \begin{itemize}
-  \item Public profiles can reveal contributions and hardware details.
-    A reused alias can identify a volunteer. CPDN holds the registration
-    email, while a network observer may see connection timing and
-    endpoints~\cite{cpdn-policy,fds-privacy}.
-  \item CPDN signs executables. The OpenIFS file service checks uploader
-    permissions~\cite{boinc-security,cpdn-policy,openifs-access}. To minimise
-    personal data, the catalogue could publish a run ID and model settings
+  \item If we use the same name on CPDN and a university forum, classmates
+    might recognise us and see our contributions and hardware
+    details~\cite{cpdn-policy,fds-privacy}.
+  \item CPDN knows the email address behind the account. Someone observing
+    network traffic may also see when a laptop contacts a project
+    server~\cite{cpdn-policy,fds-privacy}.
+  \item CPDN digitally signs the software volunteers download. Its OpenIFS
+    file service also checks who may upload files~\cite{boinc-security,cpdn-policy,openifs-access}.
+    For our heat study, we could publish each run's settings and results
     while keeping the link to the volunteer's account private.
-  \item OpenIFS counts successful results by batch. For a hypothetical public
-    count of volunteers by region, a rise from zero to one could identify
-    a new participant in a small community~\cite{openifs-stats}.
-  \item For differential privacy, count each person in one region. Adding
-    or removing one volunteer changes
-    one count by one. Independent Laplace noise of scale \(1/\varepsilon\)
-    gives a mean absolute error of two volunteers per region at
-    \(\varepsilon=0.5\). Repeated releases consume a privacy budget~\cite{fds-privacy,dp}.
+  \item The OpenIFS dashboard counts successful runs by batch~\cite{openifs-stats}.
+    What if CPDN also published volunteer counts by region? In a small
+    community, a jump from zero to one might give away who joined.
+  \item One option is \emph{differential privacy}. If each volunteer counts
+    in just one region, we can add independent Laplace noise of scale
+    \(1/\varepsilon\) to each count. At \(\varepsilon=0.5\), the counts
+    are off by two people on average. Publishing fresh counts repeatedly
+    uses up the privacy budget~\cite{fds-privacy,dp}.
 \end{itemize}

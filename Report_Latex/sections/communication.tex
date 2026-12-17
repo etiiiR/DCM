@@ -1,17 +1,20 @@
 \section{Communication}\label{sec:communication}
 \begin{itemize}
-  \item Split one grid across processes. Neighbours exchange boundary values
-    (halos) through the Message Passing Interface (MPI). Interior cells can
-    be updated while messages travel~\cite{mpi,ifs}.
-  \item A halo must arrive before a process can update cells that depend
-    on it. With a fixed grid, smaller partitions increase the ratio of boundary
-    cells to interior cells, limiting speedup~\cite{lamport,ifs}.
-  \item A timeout can signal a crash or a slow response. Restarting a coupled run
-    requires consistent state across processes. An independent CPDN job can
-    resume from a local checkpoint after an interruption~\cite{snapshot,cpdn-faq}.
-  \item The Berkeley Open Infrastructure for Network Computing (BOINC)
-    distributes jobs to volunteers~\cite{boinc-flow}. In the published
-    Weather@Home workflow, the global model supplies boundary values to the
-    regional model on the same computer. The returned final state starts the
-    next model year~\cite[Secs.~4.2--4.4]{weatherhome}.
+  \item Imagine wind carrying warm air from one part of the grid into another.
+    If two computers share the calculation, they need to exchange values
+    along their common boundary. This \emph{halo exchange} can use the
+    Message Passing Interface (MPI)~\cite{mpi,ifs}.
+  \item While the message travels, each computer can work on interior cells.
+    Updates that need the neighbour's values must wait. As we split the grid
+    into smaller pieces, more cells lie along an edge and less work can
+    overlap with communication~\cite{ifs,lamport}.
+  \item A slow reply can look like a crash. To restart a shared simulation,
+    the computers need a consistent set of saved states. A volunteer who
+    switches off a laptop can resume a CPDN job from its last local
+    checkpoint~\cite{snapshot,cpdn-faq}.
+  \item CPDN sends jobs to volunteers through the Berkeley Open Infrastructure
+    for Network Computing (BOINC)~\cite{boinc-flow}. In Weather@Home, the
+    global model supplies boundary values to a regional model on the same
+    laptop. The laptop sends back the final state so the next model year
+    can begin~\cite[Secs.~4.2--4.4]{weatherhome}.
 \end{itemize}

@@ -1,0 +1,16 @@
+\section{Computation}\label{sec:computation}
+\begin{itemize}
+  \item Halving grid spacing in all three dimensions
+    yields eight times as many cells. Halving the time step as well gives
+    16 times the work for the same period at fixed cost per cell update.
+    With fixed vertical resolution the factor is eight~\cite{scaling}.
+  \item In Weather@Home, the global HadAM3P model uses a 15-minute
+    time step and the regional HadRM3P model uses five minutes in the
+    50~km configuration~\cite{models,weatherhome}.
+  \item Independent ensemble members can run concurrently. Host speed,
+    availability and failed jobs affect throughput~\cite{boinc}. Within one
+    run, the serial fraction limits speedup (Amdahl's law)~\cite{amdahl}.
+  \item Estimate heat risk by comparing the fraction of runs exceeding a
+    threshold in two scenarios. When combining different models, weighting
+    can account for performance and shared biases~\cite{weatherhome,weights}.
+\end{itemize}

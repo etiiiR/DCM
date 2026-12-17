@@ -86,39 +86,38 @@
 \usepackage{algpseudocode}
 \usepackage{subcaption}
 
-\title{Title}
+\title{Distributed Climate Modelling\\[0.4em]
+  \large Volunteer computing at Climateprediction.net}
 
 \author{\\ \\
-Project Report\\
-Foundation of Distributed System Fall Semester 2026 \\ \\ \\ \\
+Mini-Seminar Report Outline\\
+Foundations of Distributed Systems, Fall Semester 2026 \\ \\ \\ \\
 University of Basel \\
 Faculty of Science \\
 Department of Mathematics and Computer Science \\ \\ \\ \\
-Shengxuan Qie \\ 
---- --- \\ \\}
-\date{July DD, 2026 \vfill \includegraphics{resources/logo.jpg}}
+Shengxuan Qie \\ Etienne Roulet \\ Linus Petrucci}
+\date{December 2026 \vfill \includegraphics{resources/logo.jpg}}
 
 \begin{document}
 \maketitle
 \thispagestyle{empty}
-
-% \clearpage
-% \pagestyle{empty}
-% \tableofcontents
 
 \clearpage
 \pagestyle{plain}
 \setcounter{page}{1}
 
 \input{sections/intro}
-
-%% References, add them to references.bib
+\input{sections/communication}
+\input{sections/data}
 \newpage
+\input{sections/privacy}
+\input{sections/computation}
+\input{sections/conclusion}
+
+\newpage
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{4pt}
 \bibliographystyle{ieeetr}
 \bibliography{references}
-\addcontentsline{toc}{section}{References}
-
-\clearpage
-\appendix
 
 \end{document}

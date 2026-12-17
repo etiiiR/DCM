@@ -1,0 +1,17 @@
+\section{Communication}\label{sec:communication}
+\begin{itemize}
+  \item Split one grid across processes. Neighbours exchange boundary values
+    (halos) through the Message Passing Interface (MPI). Interior cells can
+    be updated while messages travel~\cite{mpi,ifs}.
+  \item A halo must arrive before a process can update cells that depend
+    on it. With a fixed grid, smaller partitions increase the ratio of boundary
+    cells to interior cells, limiting speedup~\cite{lamport,ifs}.
+  \item A timeout can signal a crash or a slow response. Restarting a coupled run
+    requires consistent state across processes. An independent CPDN job can
+    resume from a local checkpoint after an interruption~\cite{snapshot,cpdn-faq}.
+  \item The Berkeley Open Infrastructure for Network Computing (BOINC)
+    distributes jobs to volunteers~\cite{boinc-flow}. In the published
+    Weather@Home workflow, the global model supplies boundary values to the
+    regional model on the same computer. The returned final state starts the
+    next model year~\cite[Secs.~4.2--4.4]{weatherhome}.
+\end{itemize}

@@ -1,0 +1,19 @@
+\section{Data}\label{sec:data}
+\begin{itemize}
+  \item On a \(100 \times 100\) grid, saving five 8-byte values per cell
+    every hour produces 9.6~MB per day. At
+    \(200 \times 200\) cells, 20 levels and 365 days, 1,000 runs produce
+    about 280~TB before compression.
+  \item In a 2006 CPDN experiment, local processing reduced 600~MB of output
+    to about 12~MB for upload (98\% less)~\cite{archive,boinc-flow}. A daily
+    mean alone cannot tell us how many hours exceeded \(35\,^{\circ}\mathrm{C}\).
+    The host could count those hours before discarding the readings.
+  \item The 2006 catalogue linked run parameters to files on several servers.
+    A later HadAM4 archive holds about 8,400 files totalling
+    2~TB~\cite{archive,ceda}.
+  \item To publish a run atomically, the catalogue could wait for all four
+    files to pass validation and publish their links in one transaction~\cite{fds-data}.
+  \item Partitioning spreads runs across servers. Replicating the files can
+    preserve access during an outage. Repeating a BOINC job can check
+    agreement between results~\cite{fds-data,boinc-replication}.
+\end{itemize}

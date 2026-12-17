@@ -1,18 +1,242 @@
-%% Here you add your references
-
-@manual{nvidia_cuda_best_practices,
-  author       = {{NVIDIA Corporation}},
-  title        = {CUDA C++ Best Practices Guide},
-  organization = {NVIDIA Corporation},
-  year         = {2026}
+% Seminar opening and CPDN background
+@misc{november,
+  author = {{The New York Times}},
+  howpublished = {\href{https://www.nytimes.com/2026/12/09/climate/hottest-november-global-warming.html}{Report on global November temperatures}, 9 December},
+  year = {2026}
 }
 
-@article{williams2009roofline,
-  author  = {Samuel Williams and Andrew Waterman and David Patterson},
-  title   = {Roofline: An Insightful Visual Performance Model for Multicore Architectures},
+@misc{outlook,
+  author = {{The Economist}},
+  title = {{\href{https://www.economist.com/the-world-ahead/2026/11/17/the-coming-year-will-be-the-hottest-ever}{The coming year will be the hottest ever}}},
+  howpublished = {The World Ahead, 17 November},
+  year = {2026}
+}
+
+@misc{cpdn,
+  author = {{University of Oxford}},
+  title = {{\href{https://climateprediction.net/}{Climateprediction.net: volunteer climate modelling}}}
+}
+
+@misc{ensembles,
+  author = {{Climateprediction.net}},
+  title = {{\href{https://climateprediction.net/resources-for-schools/climate-ensembles}{Climate Ensembles}}}
+}
+
+@article{weatherhome,
+  author = {N. Massey and R. Jones and F. E. L. Otto and T. Aina and S. Wilson and J. M. Murphy and D. Hassell and Y. H. Yamazaki and M. R. Allen},
+  title = {{\href{https://doi.org/10.1002/qj.2455}{weather@home---development and validation of a very large ensemble modelling system for probabilistic event attribution}}},
+  journal = {Quarterly Journal of the Royal Meteorological Society},
+  volume = {141},
+  pages = {1528--1545},
+  year = {2015}
+}
+
+% Communication and fault tolerance
+@manual{mpi,
+  author = {{MPI Forum}},
+  title = {{\href{https://www.mpi-forum.org/docs/mpi-4.1/mpi41-report.pdf}{MPI: A Message-Passing Interface Standard, Version 4.1}}},
+  year = {2023}
+}
+
+@manual{ifs,
+  author = {{ECMWF}},
+  title = {{\href{https://doi.org/10.21957/d52e494677}{IFS Documentation CY49R1, Part VI: Technical and Computational Procedures}}},
+  note = {Ch.~2, Parallel implementation},
+  year = {2024}
+}
+
+@article{lamport,
+  author = {Leslie Lamport},
+  title = {{\href{https://doi.org/10.1145/359545.359563}{Time, clocks, and the ordering of events in a distributed system}}},
   journal = {Communications of the ACM},
-  volume  = {52},
-  number  = {4},
-  pages   = {65--76},
-  year    = {2009}
+  volume = {21},
+  pages = {558--565},
+  year = {1978}
+}
+
+@article{snapshot,
+  author = {K. Mani Chandy and Leslie Lamport},
+  title = {{\href{https://doi.org/10.1145/214451.214456}{Distributed snapshots: Determining global states of distributed systems}}},
+  journal = {ACM Transactions on Computer Systems},
+  volume = {3},
+  pages = {63--75},
+  year = {1985}
+}
+
+@misc{cpdn-faq,
+  author = {{Climateprediction.net}},
+  title = {{\href{https://climateprediction.net/volunteer-your-computer/technical-faqs}{Technical FAQs} and \href{https://climateprediction.net/volunteer-your-computer/system-requirements}{System Requirements}}}
+}
+
+% Data management
+@article{archive,
+  author = {N. Massey and T. Aina and M. Allen and C. Christensen and D. Frame and D. Goodman and J. Kettleborough and A. Martin and S. Pascoe and D. Stainforth},
+  title = {{\href{https://doi.org/10.5194/adgeo-8-49-2006}{Data access and analysis with distributed federated data servers in climateprediction.net}}},
+  journal = {Advances in Geosciences},
+  volume = {8},
+  pages = {49--56},
+  year = {2006}
+}
+
+@misc{boinc-flow,
+  author = {{BOINC}},
+  title = {{\href{https://github.com/BOINC/boinc/wiki/DataFlow}{Data flow}}},
+  howpublished = {Project documentation}
+}
+
+@misc{ceda,
+  author = {J. Lizana and N. D. Miranda and S. Sparrow and M. Zachau-Walker and P. Watson and D. C. H. Wallom and M. McCulloch},
+  title = {{\href{https://doi.org/10.5285/9c41e3aa67024bbdad796290a861e968}{Large ensemble of global mean temperatures: 6-hourly HadAM4 model run data using the Climateprediction.net platform}}},
+  howpublished = {\href{https://catalogue.ceda.ac.uk/uuid/9c41e3aa67024bbdad796290a861e968/}{Centre for Environmental Data Analysis}},
+  year = {2023}
+}
+
+@misc{fds-data,
+  author = {Heiko Schuldt},
+  title = {{Foundations of Distributed Systems, Ch.~4: Data}},
+  howpublished = {University of Basel, \href{https://drive.google.com/file/d/11yL3VE4ZE5tMkhBVSce5rYM92HMTCLjd/view}{4.1 Self-Organization (slide 5)}, \href{https://drive.google.com/file/d/17yiqUnUF1XTP8Wrc1mzgSTrda1FtdOY2/view}{4.2 Distributed Transactions (slides 5--6)}, \href{https://drive.google.com/file/d/1htnuTTCCtcY2ivGsbq3ARdnF0VKWFra6/view}{4.3 Data Replication (slide 5)}},
+  year = {2026}
+}
+
+@misc{boinc-replication,
+  author = {{BOINC}},
+  title = {{\href{https://github.com/BOINC/boinc/wiki/Job-replication}{Job replication}}},
+  howpublished = {Project documentation}
+}
+
+% Privacy and volunteer services
+@misc{cpdn-policy,
+  author = {{Climateprediction.net}},
+  title = {{\href{https://climateprediction.net/volunteer-your-computer/rules-and-policies}{Rules and Policies}}}
+}
+
+@misc{fds-privacy,
+  author = {Isabel Wagner},
+  title = {{Foundations of Distributed Systems, Ch.~6: Privacy}},
+  howpublished = {University of Basel, \href{https://drive.google.com/file/d/1j4RkuiCz38g1n4rAYguLqwcuhJhxdQMT/view}{6.1 Introduction}, \href{https://drive.google.com/file/d/1yoUZz3QsvNHUpAoDIOOiH_bwPyWfJMzz/view}{6.2a Requirements}, \href{https://drive.google.com/file/d/1WDVBnY5hV299kc7um714UEBAvAoUEUnQ/view}{6.2b Differential Privacy}, \href{https://drive.google.com/file/d/1ZtAzxncrSVtt3GZxTxL4tOEXP8T6pxtQ/view}{6.3 Homomorphic Encryption}, \href{https://drive.google.com/file/d/1CQianr7jjqB01smLYerVu0DKtjZCCHFe/view}{6.4 Anonymous Communication}},
+  year = {2026}
+}
+
+@misc{boinc-security,
+  author = {{BOINC}},
+  title = {{\href{https://github.com/BOINC/boinc/wiki/Security-in-volunteer-computing}{Security in volunteer computing} and \href{https://github.com/BOINC/boinc/wiki/Usage_rules}{Usage rules}}},
+  howpublished = {Project documentation}
+}
+
+@misc{openifs-access,
+  author = {{Climateprediction.net}},
+  title = {{OpenIFS ancillary files: \href{https://github.com/CPDN-git/oifs_ancil_repo_scripts#readme}{access policy} and \href{https://github.com/CPDN-git/oifs_ancil_repo_scripts/blob/master/oifs_upload_handler.php}{upload handler}}},
+  howpublished = {GitHub}
+}
+
+@misc{openifs-stats,
+  author = {{Climateprediction.net}},
+  title = {{\href{https://github.com/CPDN-git/oifs_webpages/blob/master/oifs_batch_runtime.py#L110-L115}{OpenIFS batch statistics, lines 110--115}}},
+  howpublished = {GitHub}
+}
+
+@article{dp,
+  author = {Cynthia Dwork and Aaron Roth},
+  title = {{\href{https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf}{The algorithmic foundations of differential privacy}}},
+  journal = {Foundations and Trends in Theoretical Computer Science},
+  volume = {9},
+  pages = {211--407},
+  year = {2014},
+  note = {Sec.~3.3}
+}
+
+% Computation and ensemble analysis
+@article{scaling,
+  author = {Tapio Schneider and L. Ruby Leung and Robert C. J. Wills},
+  title = {{\href{https://doi.org/10.5194/acp-24-7041-2024}{Opinion: Optimizing climate models with process knowledge, resolution, and artificial intelligence}}},
+  journal = {Atmospheric Chemistry and Physics},
+  volume = {24},
+  pages = {7041--7062},
+  year = {2024}
+}
+
+@misc{models,
+  author = {{Climateprediction.net}},
+  title = {{\href{https://climateprediction.net/resources-for-schools/models-used-in-cpdn}{Models used in CPDN}}}
+}
+
+@article{boinc,
+  author = {David P. Anderson},
+  title = {{\href{https://doi.org/10.1007/s10723-019-09497-9}{BOINC: A platform for volunteer computing}}},
+  journal = {Journal of Grid Computing},
+  volume = {18},
+  pages = {99--122},
+  year = {2020}
+}
+
+@inproceedings{amdahl,
+  author = {Gene M. Amdahl},
+  title = {{\href{https://doi.org/10.1145/1465482.1465560}{Validity of the single processor approach to achieving large scale computing capabilities}}},
+  booktitle = {AFIPS Spring Joint Computer Conference},
+  pages = {483--485},
+  year = {1967}
+}
+
+@article{weights,
+  author = {B. Grusdt and M. Perrette and A. Robinson},
+  title = {{\href{https://doi.org/10.5194/esd-17-1589-2026}{On combining climate models into weighted ensembles}}},
+  journal = {Earth System Dynamics},
+  volume = {17},
+  pages = {1589--1607},
+  year = {2026}
+}
+
+% Further sources from index.md, available when expanding the outline.
+@misc{fds,
+  author = {Florina Ciorba and Heiko Schuldt and Christian Tschudin and Isabel Wagner},
+  title = {{Foundations of Distributed Systems}},
+  howpublished = {University of Basel, Fall Semester},
+  year = {2026}
+}
+
+@misc{dkrz,
+  author = {{German Climate Computing Centre}},
+  title = {{\href{https://www.dkrz.de/en/about-en/aufgaben/dkrz-and-climate-research/DKRZ_Rolle}{DKRZ and Climate Research}}}
+}
+
+@misc{ecmwf-models,
+  author = {{ECMWF}},
+  title = {{\href{https://www.ecmwf.int/en/research/modelling-and-prediction}{Modelling and Prediction}}}
+}
+
+@misc{meteoswiss,
+  author = {{MeteoSwiss}},
+  title = {{\href{https://www.meteoswiss.admin.ch/climate/foundations-of-climate-analysis-data-and-methods.html}{Foundations of Climate Analysis: Data and Methods}}}
+}
+
+@misc{ch2025,
+  author = {{MeteoSwiss} and {ETH Zurich}},
+  title = {{\href{https://doi.org/10.18751/climate/scenarios/ch2025/data/1.0/}{Climate CH2025 --- Daily Datasets}}},
+  note = {\href{https://opendatadocs.meteoswiss.ch/c-climate-data/c8-c9-climate-scenarios}{Open data documentation}},
+  year = {2025}
+}
+
+@misc{destine-cases,
+  author = {{Destination Earth}},
+  title = {{\href{https://destination-earth.eu/use-cases/}{Destination Earth Use Cases}}}
+}
+
+@misc{destine-eu,
+  author = {{European Commission}},
+  title = {{\href{https://digital-strategy.ec.europa.eu/en/policies/destination-earth}{Destination Earth}}}
+}
+
+@misc{destine-ecmwf,
+  author = {{ECMWF}},
+  title = {{\href{https://stories.ecmwf.int/destination-earth/}{Destination Earth}}},
+  note = {\href{https://destine.ecmwf.int/about/}{Programme overview}}
+}
+
+@article{cmip6,
+  author = {V. Eyring and S. Bony and G. A. Meehl and C. A. Senior and B. Stevens and R. J. Stouffer and K. E. Taylor},
+  title = {{\href{https://doi.org/10.5194/gmd-9-1937-2016}{Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization}}},
+  journal = {Geoscientific Model Development},
+  volume = {9},
+  pages = {1937--1958},
+  year = {2016}
 }

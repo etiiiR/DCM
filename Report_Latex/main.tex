@@ -96,53 +96,101 @@
 \widowpenalty=10000
 \raggedbottom
 
-\title{Distributed Climate Modelling\\[0.4em]
-  \large Volunteer computing at Climateprediction.net}
-\author{Mini-Seminar Report\\
-  Foundations of Distributed Systems, Fall Semester 2026\\[3em]
-  University of Basel\\
-  Faculty of Science\\
-  Department of Mathematics and Computer Science\\[3em]
-  Shengxuan Qie\\ Etienne Roulet\\ Linus Petrucci}
-\date{December 2026}
+\definecolor{reportInk}{HTML}{14282C}
+\definecolor{reportTeal}{HTML}{176460}
+\definecolor{reportMint}{HTML}{A5D7D2}
+\definecolor{reportTint}{HTML}{EFF7F6}
+\definecolor{reportGrey}{HTML}{47585A}
+
+% Keep the running header inside the existing top margin.
+\setlength{\headheight}{16pt}
+\setlength{\headsep}{18pt}
+\makeatletter
+\newcommand{\ps@report}{%
+  \def\@oddhead{%
+    \vbox{\hsize=\textwidth
+      \hbox to \textwidth{\sffamily\footnotesize
+        \textcolor{reportInk}{\bfseries Distributed Climate Modelling}\hfil
+        \textcolor{reportGrey}{Foundations of Distributed Systems}}%
+      \vskip 5pt
+      {\color{reportMint}\hrule height 0.8pt}}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\sffamily\small\textcolor{reportGrey}{\thepage}\hfil}%
+  \let\@evenfoot\@oddfoot
+}
+\makeatother
 
 \begin{document}
-\maketitle
+\pagenumbering{roman}
 \thispagestyle{empty}
+\begingroup
+  \setlength{\parindent}{0pt}
+  \begin{center}
+    \includegraphics[width=37mm]{resources/logo.jpg}\par
+    \vspace{6mm}
+    University of Basel\\
+    Faculty of Science\\
+    Department of Mathematics and Computer Science\par
 
-\vfill
-\begin{center}
-  \begin{minipage}{0.86\textwidth}
-    \small
-    \textbf{Use of generative AI}\par\smallskip
-    On 8 and 17 December 2026, we used \href{https://openai.com/codex/}{OpenAI Codex}
-    with the GPT-6 large language model to research the topic in depth,
-    find relevant literature and check claims in our slides against the
-    sources. We also used it to prepare a working draft from our seminar
-    materials, proofread the text and improve the clarity of our explanations.
-  \end{minipage}
-\end{center}
-\vfill
-\begin{center}
-  \includegraphics{resources/logo.jpg}
-\end{center}
+    \vspace{23mm}
+    {\huge\bfseries Distributed Climate Modelling\par}
+    \vspace{3mm}
+    {\Large Volunteer computing at Climateprediction.net\par}
 
+    \vspace{12mm}
+    Mini-Seminar Report\\
+    Foundations of Distributed Systems, Fall Semester 2026\par
+
+    \vspace{12mm}
+    {\large Shengxuan Qie\qquad Etienne Roulet\qquad Linus Petrucci\par}
+    \vspace{3mm}
+    December 2026
+  \end{center}
+
+  \vfill
+  \hrule
+  \vspace{4mm}
+  \textbf{Use of generative AI}\par\smallskip
+  \small
+  On 8, 17 and 18 December 2026, we used
+  \href{https://openai.com/codex/}{OpenAI Codex} (GPT-6) to prepare and
+  revise this report. Codex created a \LaTeX{} template and organised the
+  content of our existing slides into a bullet-point outline. We also used
+  it to check the context, factual claims, calculations and references.\par
+  \smallskip
+  On 18 December, Codex shortened the existing text of
+  Sections~4 and~5.
+  \par
+  \medskip
+  \textit{Prompts for the template, outline and checks}\par
+  \begin{list}{\arabic{enumi}.}{%
+    \usecounter{enumi}\setlength{\leftmargin}{1.6em}%
+    \setlength{\topsep}{4pt}\setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}}
+    \item Create a LaTeX document template and add bullet points outlining what we should include in the report, using our slides as the main source of information.
+    \item Check the grammar and fact-check what we have written.
+    \item Double-check the context.
+    \item Improve the formatting.
+    \item Double-check the references and other relevant details.
+  \end{list}
+\endgroup
 \clearpage
-\pagestyle{plain}
-\setcounter{page}{1}
+\pagenumbering{arabic}
+\pagestyle{report}
+\setlength{\parskip}{3pt plus 0.5pt}
+\setlength{\parindent}{1em}
 
 \input{sections/intro}
 \input{sections/communication}
-\newpage
 \input{sections/computation}
 \input{sections/data}
-\newpage
+\clearpage
 \input{sections/privacy}
 \input{sections/conclusion}
 
-\newpage
+\clearpage
 \renewcommand{\bibfont}{\small}
-\setlength{\bibsep}{2.5pt}
+\setlength{\bibsep}{4pt}
 \bibliographystyle{ieeetr}
 \bibliography{references}
 

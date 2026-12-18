@@ -1,17 +1,21 @@
 \section{Computation and model resolution}\label{sec:computation}
 
-Climate models need a lot of computation due to steep scaling. Naturally, when subdividing the atmosphere into a grid, the number of grid points scales with the number of dimension, giving an asymptotical runtime of $O(N^3)$. This is further compounded by the need for a smaller simulation timestep for finer grids, which arises because some simulated physical phenomena can skip over the smaller grid points and cause numerical instability when jumping too far in time. So, even in a perfect simulation, we get the theoretical scaling of $O(N^4)$ where $N$ is the inverse of the grid spacing. Table~\ref{tab:grid} shows examples of time step-grid spacing pairs used in CPDN climate models \cite{models}.
+Climate models need a lot of computation due to steep scaling. Naturally, when subdividing the atmosphere into a grid, the number of grid points scales with the number of dimension, giving an asymptotical runtime of $O(N^3)$. This is further compounded by the need for a smaller simulation timestep for finer grids, which arises because some simulated physical phenomena can skip over the smaller grid points and cause numerical instability when jumping too far in time. So, even in a perfect simulation, we get the theoretical scaling of $O(N^4)$ where $N$ is the inverse of the grid spacing. Table~\ref{tab:grid} shows examples of time step-grid spacing pairs used in CPDN climate models~\cite{models}.
 
 \begin{table}[htbp]
 \centering
-\begin{tabular}{llrr}
-\textbf{Model}  & \textbf{Type}               & \textbf{Time Step} & \textbf{Grid Spacing}      \\ \hline
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+\textbf{Model}  & \textbf{Type}               & \textbf{Time Step} & \textbf{Grid Spacing}      \\
+\midrule
 HadCM3 / HadSM3 & Global Coupled / Slab Ocean & 30m - 3h           & $\sim$280 km × 295 km      \\
 HadAM3P         & Global Atmosphere-Only      & 10m - 3h           & $\sim$140 km × 150 km      \\
 HadAM4          & Global Atmosphere-Only      & 15m                & $\sim$90 km or $\sim$60 km \\
-HadRM3P         & Nested Regional Model       & 5m                 & $\sim$50 km$^2$ to 25 km$^2$
-\end{tabular}
-\caption{Grid Sizes and Time Steps used by CPDN Climate Models\cite{models}}
+HadRM3P         & Nested Regional Model       & 5m                 & $\sim$50 km$^2$ to 25 km$^2$ \\
+\bottomrule
+\end{tabular*}
+\caption{Grid Sizes and Time Steps used by CPDN Climate Models~\cite{models}}
 \label{tab:grid}
 \end{table}
 
@@ -22,10 +26,10 @@ However, this outcome is a natural result of any climate model, as they try to s
 
 Statistical tools to combine the ensemble include removing physically implausible results, interpolation of data for missing starting parameter combinations, using independent models to prevent structural overconfidence and weighing each result according to historical accuracy.
 
-These methods, especially the weighting mechanisms, is a topic with ongoing research. B. Grusdt et al. \cite{weights} released a paper in 2026 showing that one of the traditional approaches of individual performance weighting is obsolete when combined with ensemble performance weighting.
+These methods, especially the weighting mechanisms, is a topic with ongoing research. B.~Grusdt et al.~\cite{weights} released a paper in 2026 showing that one of the traditional approaches of individual performance weighting is obsolete when combined with ensemble performance weighting.
 
 \subsection{Supercomputer Scale Simulations}
 
-The statistical combination of ensembles is such a useful tool that it is also used in climate simulations run on supercomputers. As a concrete example, MeteoSwiss uses ensambles of sizes 11 and 21\cite{icon}, combining the results as described above. They list inaccuracies in measurements and imperfect modeling as the two main reasons for choosing this method.
+The statistical combination of ensembles is such a useful tool that it is also used in climate simulations run on supercomputers. As a concrete example, MeteoSwiss uses ensambles of sizes 11 and 21~\cite{icon}, combining the results as described above. They list inaccuracies in measurements and imperfect modeling as the two main reasons for choosing this method.
 
 In our opinion, the ease of scaling the models in this dimension is also a big contributor to its usefulness and widespread adoption.

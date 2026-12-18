@@ -10,17 +10,17 @@ and save five values per cell every hour. At eight bytes per value we get
   100 \times 100 \times 5 \times 8 \times 24
   = 9{,}600{,}000 \text{ bytes} = 9.6 \text{ MB}
 \]
-per simulated day. This seems quite manageable. However, a
-\(200\times200\) grid already gives us four times as much data. With
-20 layers and 365 days we end up with roughly 280~GB per run, or 280~TB
-for 1,000 runs before compression.
+per simulated day. Increasing the grid size to \(200\times200\) already
+gives us four times as much data. With 20 layers and 365 days we end up
+with roughly 280~GB per run, or 280~TB for 1,000 runs before compression.
 
-How much of this do we actually have to upload? In the CPDN setup
-described by Massey et al.~\cite{archive} in 2006, processing the data
-on the volunteer's computer reduced the upload by 98\%, from around
-600~MB to 12~MB per run.
+The amount of data uploaded to the project servers can be much smaller
+than the total output of a simulation. In the CPDN setup described by
+Massey et al.~\cite{archive} in 2006, processing the data on the
+volunteer's computer reduced the upload by 98\%, from around 600~MB
+to 12~MB per run.
 
-Of course, we then have to decide in advance what to keep. From the
+This requires us to decide in advance which data to keep. From the
 daily average alone we cannot tell how many hours the temperature exceeded
 \(35\,^{\circ}\mathrm{C}\). We could count those hours on the volunteer's
 computer and send back just the count. But if we later wanted to do the

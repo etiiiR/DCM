@@ -1,18 +1,18 @@
 \section{Volunteer privacy}\label{sec:privacy}
 
-To study a simulated heatwave we need the temperature values and the
-model settings. It makes little difference to us who ran the simulation.
-So why does privacy matter here?
+When studying a simulated heatwave, we are mainly interested in the
+temperature values and the model settings. Privacy becomes relevant
+once we distribute the simulations across privately owned computers.
 
 If we volunteer our laptop, CPDN uses information about its processor
 and memory to decide which simulations to send us. CPDN keeps our email
 address private, but our username, our contributions and some details
 about our computer may be public~\cite{cpdn-policy}.
 
-We could of course use a pseudonym. If we use the same one on a
-university forum, some of our fellow students might recognise us anyway.
-Someone watching our network traffic might also guess that we use CPDN
-by looking at which servers we connect to and when~\cite{fds-privacy}.
+One way to protect our identity is to use a pseudonym. If we use the
+same one on a university forum, some of our fellow students might still
+recognise us. Someone watching our network traffic might also guess that
+we use CPDN by looking at which servers we connect to and when~\cite{fds-privacy}.
 
 In our opinion, a run identifier would be enough to look up the model
 settings and results in the public catalogue. Only the services that
@@ -24,14 +24,14 @@ any changes made after signing~\cite{cpdn-policy,boinc-security}.
 The OpenIFS file service checks who can upload files~\cite{openifs-access}.
 
 The OpenIFS dashboard counts successful results per batch~\cite{openifs-stats}.
-Suppose we also published the number of volunteers per region. Say we
-tell a friend we are thinking of joining CPDN. The next day the count
-in our village goes from zero to one. Our friend can probably guess who
-joined.
+Publishing the number of volunteers per region could introduce additional
+privacy concerns. For example, if someone knows that we are planning to
+join CPDN, an increase from zero to one volunteer in our village could
+reveal our participation.
 
-We could make this harder by adding a random amount to each count.
-If we count each volunteer in exactly one region, one person joining
-or leaving changes a single count by one. Adding independent Laplace
+To reduce this risk, we could add a random amount to each count before
+publishing it. If we count each volunteer in exactly one region, one
+person joining or leaving changes a single count by one. Adding independent Laplace
 noise with scale \(1/\varepsilon\) to each count then gives us
 \(\varepsilon\)-differential privacy~\cite{fds-privacy,dp}.
 

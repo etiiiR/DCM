@@ -44,45 +44,32 @@ L.~Lamport, ``{\href{https://doi.org/10.1145/359545.359563}{Time, clocks, and
   the ordering of events in a distributed system}},'' {\em Communications of
   the ACM}, vol.~21, pp.~558--565, 1978.
 
-\bibitem{boinc-flow}
-{BOINC}, ``{\href{https://github.com/BOINC/boinc/wiki/DataFlow}{Data flow}}.''
-  Project documentation.
-
 \bibitem{snapshot}
 K.~M. Chandy and L.~Lamport,
   ``{\href{https://doi.org/10.1145/214451.214456}{Distributed snapshots:
   Determining global states of distributed systems}},'' {\em ACM Transactions
   on Computer Systems}, vol.~3, pp.~63--75, 1985.
 
-\bibitem{cpdn-faq}
-{Climateprediction.net},
-  ``{\href{https://climateprediction.net/volunteer-your-computer/technical-faqs}{Technical
-  FAQs} and
-  \href{https://climateprediction.net/volunteer-your-computer/system-requirements}{System
-  Requirements}}.''
-
 \bibitem{boinc}
 D.~P. Anderson, ``{\href{https://doi.org/10.1007/s10723-019-09497-9}{BOINC: A
   platform for volunteer computing}},'' {\em Journal of Grid Computing},
   vol.~18, pp.~99--122, 2020.
 
-\bibitem{amdahl}
-G.~M. Amdahl, ``{\href{https://doi.org/10.1145/1465482.1465560}{Validity of the
-  single processor approach to achieving large scale computing
-  capabilities}},'' in {\em AFIPS Spring Joint Computer Conference},
-  pp.~483--485, 1967.
-
-\bibitem{scaling}
-T.~Schneider, L.~R. Leung, and R.~C.~J. Wills,
-  ``{\href{https://doi.org/10.5194/acp-24-7041-2024}{Opinion: Optimizing
-  climate models with process knowledge, resolution, and artificial
-  intelligence}},'' {\em Atmospheric Chemistry and Physics}, vol.~24,
-  pp.~7041--7062, 2024.
-
 \bibitem{models}
 {Climateprediction.net},
   ``{\href{https://climateprediction.net/resources-for-schools/models-used-in-cpdn}{Models
   used in CPDN}}.''
+
+\bibitem{weights}
+B.~Grusdt, M.~Perrette, and A.~Robinson,
+  ``{\href{https://doi.org/10.5194/esd-17-1589-2026}{On combining climate
+  models into weighted ensembles}},'' {\em Earth System Dynamics}, vol.~17,
+  pp.~1589--1607, 2026.
+
+\bibitem{icon}
+{MeteoSwiss},
+  ``{\href{https://www.meteoswiss.admin.ch/weather/warning-and-forecasting-systems/icon-forecasting-systems.html}{ICON
+  Forecasing Systems}}.''
 
 \bibitem{archive}
 N.~Massey, T.~Aina, M.~Allen, C.~Christensen, D.~Frame, D.~Goodman,
@@ -158,11 +145,5 @@ C.~Dwork and A.~Roth,
   algorithmic foundations of differential privacy}},'' {\em Foundations and
   Trends in Theoretical Computer Science}, vol.~9, pp.~211--407, 2014.
 \newblock Sec.~3.3.
-
-\bibitem{weights}
-B.~Grusdt, M.~Perrette, and A.~Robinson,
-  ``{\href{https://doi.org/10.5194/esd-17-1589-2026}{On combining climate
-  models into weighted ensembles}},'' {\em Earth System Dynamics}, vol.~17,
-  pp.~1589--1607, 2026.
 
 \end{thebibliography}

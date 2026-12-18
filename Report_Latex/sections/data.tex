@@ -1,52 +1,46 @@
 \section{Managing simulation data}\label{sec:data}
 
-A smaller time step means that we calculate more values over the course
-of a simulated day. How many of these do we actually need to save?
-We could, for example, calculate the temperature every few minutes and
-still only save it once an hour.
+With a smaller time step we calculate more values per day. How often we
+save them depends on what we want to analyse. For example, we might
+calculate the temperature every few minutes but only save it once an hour.
 
-To get a feeling for how much data this gives us, we take a single layer
-of \(100\times100\) grid cells. If we save five values per cell every
-hour and use eight bytes per value, we get
+For a simple estimate, we take one layer of \(100\times100\) grid cells
+and save five values per cell every hour. At eight bytes per value we get
 \[
   100 \times 100 \times 5 \times 8 \times 24
   = 9{,}600{,}000 \text{ bytes} = 9.6 \text{ MB}
 \]
-for one day. This seems quite manageable at first. However, going from
-a \(100\times100\) to a \(200\times200\) grid already gives us four
-times as much data. With 20 layers and 365 days we end up with roughly
-280~GB for a single run or 280~TB for an ensemble of 1,000 runs before
-compression.
+per simulated day. This seems quite manageable. However, a
+\(200\times200\) grid already gives us four times as much data. With
+20 layers and 365 days we end up with roughly 280~GB per run, or 280~TB
+for 1,000 runs before compression.
 
-We can greatly reduce the amount of data we have to upload by doing
-some of the post-processing on the volunteer's computer. In the CPDN
-setup described by Massey et al.~\cite{archive} in 2006, a simulation
-produced around 600~MB of data. After the post-processing, the volunteer
-only had to upload 12~MB, a reduction of 98\%.
+How much of this do we actually have to upload? In the CPDN setup
+described by Massey et al.~\cite{archive} in 2006, processing the data
+on the volunteer's computer reduced the upload by 98\%, from around
+600~MB to 12~MB per run.
 
-The difficulty here is deciding beforehand what to keep. For example,
-the daily average temperature tells us very little about how many hours
-the temperature was above \(35\,^{\circ}\mathrm{C}\). We could simply
-count those hours on the volunteer's computer and send back a single
-number for each day. But if we later wanted to repeat the analysis for
-\(30\,^{\circ}\mathrm{C}\), we would be missing the hourly values.
+Of course, we then have to decide in advance what to keep. From the
+daily average alone we cannot tell how many hours the temperature exceeded
+\(35\,^{\circ}\mathrm{C}\). We could count those hours on the volunteer's
+computer and send back just the count. But if we later wanted to do the
+same for \(30\,^{\circ}\mathrm{C}\), we would need the hourly values again.
 
-In the same CPDN setup, several institutions stored the results and a
-central catalogue kept track of the parameters and file locations for
-each run~\cite{archive}. A simple example of this partitioning would be
-to store run~A on one server and run~B on another. If the first server
-goes down, we lose access to run~A. With replication we could keep a copy
-of each run on both servers. We would then have access to both runs even
-if one server failed, but we would need twice as much storage~\cite{fds-data}.
-BOINC can also repeat the calculation on another computer to check if
-the results agree~\cite{boinc-replication}. Even though we run the same
-simulation twice, it still only counts once in our ensemble.
+CPDN stored the results at several institutions. A central catalogue
+kept track of the parameters and file locations for each run~\cite{archive}.
+A simple example of partitioning is to store run~A on one server and
+run~B on another. If the first server fails, we lose access to run~A.
+With replication, we keep both runs on both servers. We can then lose
+either server and still access both runs, but we need twice the storage
+space~\cite{fds-data}.
 
-A single HadAM4 dataset listed by the Centre for Environmental Data
-Analysis contains around 8,400 files totalling 2~TB~\cite{ceda}. Even
-one run can produce several files. What happens if we expect four files
-for run~A and the upload stops after the third one? Here we could use the
-concept of \emph{atomicity} from the lecture. We wait until we have
-received and checked all four files and then add their links to the
-catalogue in a single transaction. This way anyone looking up run~A
-either sees all four links or none of them~\cite{fds-data}.
+BOINC can also run the same simulation on two computers to check if the
+results agree~\cite{boinc-replication}. We still only count this
+simulation once in our ensemble.
+
+A single HadAM4 dataset at the Centre for Environmental Data Analysis
+contains around 8,400 files totalling 2~TB~\cite{ceda}. Even one run can
+produce several files. If we expect four files for run~A, we could
+check all four first and then add their links to the catalogue in a
+single transaction. This is an example of \emph{atomicity} since we
+either see all four links or none of them~\cite{fds-data}.

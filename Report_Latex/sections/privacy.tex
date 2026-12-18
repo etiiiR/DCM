@@ -1,37 +1,49 @@
 \section{Volunteer privacy}\label{sec:privacy}
 
-Researchers studying a simulated heatwave need the temperature records
-and the model settings that produced them. They have no use for the
-volunteer's email address. CPDN does, however, need information about the computers
-available to run its jobs. Its policy explains that it collects details
-such as processor type and memory to assign work. A chosen account name,
-contributions and hardware details may appear publicly, while the
-registration email remains private to the project~\cite{cpdn-policy}.
+At first glance, privacy seems to have very little to do with climate
+modelling. After all, to study a simulated heatwave we need to know the
+temperatures and the model settings used for the simulation. Why would
+we need the email address of the person who ran it?
 
-A pseudonym gives limited protection. Classmates who recognise a username
-from a university forum may be able to identify the volunteer behind a
-CPDN profile. Someone observing network traffic may also infer participation
-from the timing and destination of connections~\cite{fds-privacy}. One
-way to limit these links would be to give each simulation a research
-identifier. The public catalogue could then describe the run in full,
-while only the services that assign work or award credit could link it to
-an account.
+If we volunteer our own laptop, however, CPDN needs to know a few things
+about it. For example, the type of processor and the amount of memory
+available help CPDN decide which simulations to send us. CPDN keeps our
+email address private, but our username, our contributions and some
+details about our hardware can be publicly visible~\cite{cpdn-policy}.
 
-Volunteers also have to trust the software running on their machines.
-CPDN digitally signs its executables so that clients can verify their
-origin and detect changes after signing~\cite{cpdn-policy,boinc-security}.
-The project's OpenIFS file service checks whether a user has permission
-to upload files~\cite{openifs-access}. These checks protect software
-distribution and file access. Publishing statistics about participation
-raises a separate question.
+We could of course choose a pseudonym. If we use the same name on a
+university forum, chances are that some of our fellow students will
+recognise us anyway. Someone observing our network traffic might also
+be able to tell that we participate in CPDN just by looking at which
+servers we connect to and when~\cite{fds-privacy}.
 
-The OpenIFS dashboard counts successful results by batch~\cite{openifs-stats}.
-Suppose a project also released volunteer counts by region. In a small
-community, a change from zero to one could reveal who joined. If each
-volunteer contributes to exactly one region, adding or removing one person
-changes a single count by one. The project could provide
-\(\varepsilon\)-differential privacy by adding independent Laplace noise
-of scale \(1/\varepsilon\) to each count. At \(\varepsilon=0.5\), the
-mean absolute error is two volunteers per region. That error can obscure
-a small count, and repeated publications draw on a cumulative privacy
-budget~\cite{fds-privacy,dp}.
+In our opinion, it would make sense to give each simulation its own
+identifier. This would be enough to look up the results and model
+settings in the public catalogue. Only the services that assign work
+and give us credit for it would need to link the identifier to our
+account.
+
+As volunteers we also have to trust the software we install on our
+laptop. CPDN digitally signs its programs so that we can check whether
+they actually came from CPDN and whether anyone has changed them since
+they were signed~\cite{cpdn-policy,boinc-security}. The OpenIFS file
+service in turn checks whether a user has permission to upload
+files~\cite{openifs-access}.
+
+The OpenIFS dashboard shows the number of successful results per
+batch~\cite{openifs-stats}. If we also published the number of volunteers
+per region, even a simple count could give away quite a bit. Say we tell
+a friend that we are thinking of joining CPDN. The next day the number
+of volunteers in our village goes from zero to one. Our friend can
+probably guess who joined.
+
+One way to make this guess more difficult is to add a random amount to
+each count before publishing it. If we count each person in exactly one
+region, adding or removing a volunteer changes only one count by one.
+In this case, adding independent Laplace noise with scale
+\(1/\varepsilon\) to each count gives us \(\varepsilon\)-differential
+privacy~\cite{fds-privacy,dp}. For \(\varepsilon=0.5\) the mean absolute
+error is two volunteers per region. An error of this size makes little
+difference in a city with hundreds of volunteers. In our village it
+would be larger than the count itself. We also use up part of our
+privacy budget each time we publish an updated set of counts.

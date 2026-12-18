@@ -1,31 +1,13 @@
-\section{Communication between computers}\label{sec:communication}
+\section{Communication between computational nodes}\label{sec:communication}
 
-Consider warm air moving across a boundary between two parts of a model
-grid. To calculate the next temperature in a cell near that boundary, a
-process may need the wind and temperature in cells assigned to its neighbour.
-Processes can use the Message Passing Interface (MPI) to exchange copies of
-these values. The strip of neighbouring cells held locally is called a
-\emph{halo}~\cite{mpi,ifs}.
+In a large-scale distributed climate simulation, communication is required through different computing nodes due to the spatial dependencies of each subdomain. In a simplified temperature diffusion model, for example, calculating the temperature of a cell at the next time step requires the values from its neighbouring cells. If these cells belong to different nodes, the corresponding nodes must exchange boundary data through message passing. We call this mechanism \emph{halo}~\cite{mpi,ifs} exchange and it can be implemented with Message Passing Interface (MPI).
 
-The exchange imposes a causal order. The neighbour must send the values
-before the process receives them, and the process must receive them before
-it can complete the dependent update~\cite{lamport}. In the meantime it can
-work on interior cells. Dividing a fixed grid into smaller pieces leaves
-fewer interior cells per boundary cell, so a larger share of the time may
-go into waiting for messages.
+These data dependencies introduce a happened-before causal dependency~\cite{lamport}. A node must receive the required boundary data before updating the corresponding boundary cells. However, while waiting for boundary data from neighbouring nodes, each node can compute its interior cells. This allows the computation and communication processes to overlap, potentially improving performance (reducing idle time).
 
-CPDN assigns an entire simulation job to one computer, so volunteers
-can work independently without exchanging halos over the internet.
-They run the Berkeley Open Infrastructure for Network Computing (BOINC)
-client to fetch jobs and upload results~\cite{boinc-flow}. In the Weather@Home
-workflow described by Massey et al., the global model supplies boundary
-conditions to a regional model on the same computer. Each job covers one
-model year. The client returns the final state so the server can prepare
-the following year's job~\cite[Secs.~4.2--4.4]{weatherhome}.
+Communication always comes with additional overhead, which is the critical factor that limiting scalability. If we have a fixed two-dimensional grid with size $N \times N$ and be distributed across $P$ computing nodes in square subdomains. Each node responsible for $N^2 / P$ cells, while the number of boundary data exchanged per node is proportionally to $N / \sqrt{P}$. The communication-to-computation ratio therefore scales as $$\frac{W_{comm}}{W_{comp}} \propto \frac{N/\sqrt{P}}{N^2/P} = \frac{\sqrt{P}}{N}.$$
 
-A slow connection and a failed computer can both cause a timeout. In a
-tightly coupled simulation, recovery requires a consistent state across
-the participating processes~\cite{snapshot}. A volunteer who shuts down a
-laptop can resume a job from its most recent local checkpoint, a saved
-copy of the state needed to continue~\cite{cpdn-faq}. Other ensemble
-members can keep running during the interruption.
+Therefore, increasing the number of nodes reduces the computational workload per node, but the reduction of communication overhead is slower. Network latency and synchronization delays may eventually outweigh the performance that benefits from parallelization.
+
+Communication also introduces reliability challenges. It is difficult to distinguish a crashed node from a slow or unresponsive one. We can use timeout mechanism to detect a potential communication failures. To recover from node failures, we can use checkpointing mechanism, which saves simulation state to persistent storage periodically. In tightly coupled simulations, recovery requires consistent global state across participating nodes. This requirement relates to the concept of distributed snapshots mechanism~\cite{snapshot}.
+
+Climateprediction.net (CPDN) reduces these communication overheads by distributing independent simulation runs across volunteer computers. Using the Berkeley Open Infrastructure for Network Computing (BOINC), volunteers receive computational tasks and upload simulation results to project servers~\cite{boinc}. Since individual simulation runs are independent, volunteer computers do not need to exchange boundary data or synchronize their time steps with others. Moreover, local checkpointing is enough for single-node recovery from interrupted simulations without requiring the whole system to roll back its computations. This architecture reduces communication overhead and isolates individual failures, making large-scale simulations possible in volunteer computing environments.
